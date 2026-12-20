@@ -74,7 +74,7 @@ input[type=search] {
 .content { background: transparent; }
 .markdown-section {
     background: var(--dt-sheet); color: var(--dt-ink);
-    max-width: 860px; margin: 20px auto 40px; padding: 30px 44px 44px;
+    max-width: min(1280px, calc(100% - 48px)); margin: 20px auto 40px; padding: 30px 44px 44px;
     box-shadow: 0 2px 0 rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.28);
 }
 .markdown-section h1, .markdown-section h2, .markdown-section h3,
