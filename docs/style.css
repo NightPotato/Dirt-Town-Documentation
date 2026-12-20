@@ -6,7 +6,7 @@
     --theme-color: #348c44;   /* game "Loaded" green */
     --dt-red: #cd4e4e;        /* game "Refused" pink-red */
     --dt-ink: #161616;
-    --dt-sheet: #efdc9f;      /* the tan clipboard paper */
+    --dt-sheet: #e1cd88;      /* mean colour of the game paper */
     --dt-cream: #efe3c3;      /* menu buttons / bottom strip */
     --dt-cream-dk: #dccb9f;
     --dt-backdrop: #2a2a2a;   /* neutral backdrop behind the sheets */
@@ -133,9 +133,8 @@ input[type=search] {
 /* ---------- Clipboard paper, as on the game's mod sheet ---------- */
 .markdown-section {
     background-color: var(--dt-sheet);
-    background-image:
-        repeating-linear-gradient(90deg, rgba(110, 80, 20, .07) 0 1px, transparent 1px 5px),
-        linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.04));
+    background-image: url(_media/paper.png);   /* patch of the game's own paper, mirrored to tile */
+    background-size: 560px 160px;
     margin-top: 46px;
 }
 /* the grey clip at the top edge */
