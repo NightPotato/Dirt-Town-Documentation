@@ -6,6 +6,11 @@
     max-width: 240px;
 }
 
+.app-name-link img {
+    max-width: 240px;
+    width: 100%;
+}
+
 code {
     color: #e8a33d;
 }
