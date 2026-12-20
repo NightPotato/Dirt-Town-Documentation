@@ -6,7 +6,7 @@
     --theme-color: #348c44;   /* game "Loaded" green */
     --dt-red: #cd4e4e;        /* game "Refused" pink-red */
     --dt-ink: #161616;
-    --dt-sheet: #d3d3d3;      /* the grey sheet */
+    --dt-sheet: #efdc9f;      /* the tan clipboard paper */
     --dt-cream: #efe3c3;      /* menu buttons / bottom strip */
     --dt-cream-dk: #dccb9f;
     --dt-backdrop: #2a2a2a;   /* neutral backdrop behind the sheets */
@@ -129,3 +129,32 @@ input[type=search] {
     padding: .35em 12px .35em 0;
 }
 .sidebar .sidebar-nav { line-height: 1.35; }
+
+/* ---------- Clipboard paper, as on the game's mod sheet ---------- */
+.markdown-section {
+    background-color: var(--dt-sheet);
+    background-image:
+        repeating-linear-gradient(90deg, rgba(110, 80, 20, .07) 0 1px, transparent 1px 5px),
+        linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.04));
+    margin-top: 46px;
+}
+/* the grey clip at the top edge */
+.markdown-section::before {
+    content: '';
+    position: absolute;
+    top: -22px; left: 50%;
+    width: 150px; height: 34px;
+    transform: translateX(-50%);
+    background:
+        linear-gradient(var(--dt-ink), var(--dt-ink)) center 14px / 70% 3px no-repeat,
+        linear-gradient(180deg, #a9a8a2, #86857f);
+    border: 2px solid #5b5a55;
+    border-radius: 4px 4px 2px 2px;
+    box-shadow: 0 3px 4px rgba(0,0,0,.35);
+}
+.markdown-section th { background: var(--dt-cream-dk); }
+.markdown-section tr:nth-child(2n) { background-color: rgba(255,255,255,.3); }
+.markdown-section pre,
+.markdown-section code { background-color: rgba(255,255,255,.35); }
+.markdown-section pre > code { background-color: transparent; }
+.markdown-section em, .markdown-section blockquote { color: #4b4228; }
