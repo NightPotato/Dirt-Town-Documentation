@@ -22,7 +22,7 @@ body {
 
 /* ---------- Sidebar: the cream strip ---------- */
 .sidebar {
-    background: var(--dt-cream);
+    background: #d6c493;
     border-right: 3px solid var(--dt-ink);
     padding-top: 40px;
     display: flex;
@@ -31,7 +31,7 @@ body {
 .sidebar > .app-name { order: -2; margin: 0 auto 1rem; }
 .sidebar > .search { order: -1; }
 .app-name-link img { max-width: 240px; width: 100%; margin-top: 12px; }
-.sidebar-toggle { background-color: var(--dt-cream); border-top: 2px solid var(--dt-ink); }
+.sidebar-toggle { background-color: #d6c493; border-top: 2px solid var(--dt-ink); }
 .sidebar-toggle span { background-color: var(--dt-ink); }
 
 .sidebar::-webkit-scrollbar { width: 8px; }
