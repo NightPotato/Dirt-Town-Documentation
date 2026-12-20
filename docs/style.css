@@ -134,7 +134,6 @@ input[type=search] {
 .markdown-section {
     background-color: var(--dt-sheet);
     background-image: url(_media/paper.png);   /* patch of the game's own paper, mirrored to tile */
-    background-size: 560px 160px;
     margin-top: 46px;
 }
 /* the grey clip at the top edge */
