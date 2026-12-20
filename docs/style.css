@@ -160,17 +160,24 @@ input[type=search] {
 .markdown-section pre > code { background-color: transparent; }
 .markdown-section em, .markdown-section blockquote { color: #4b4228; }
 
-/* Search clear button: the game's red X in a black-outlined box */
+/* Search clear button: the game's red X in a black-outlined box, centred on the input */
+.search .input-wrap { display: flex; align-items: center; }
 .search .clear-button {
-    width: 30px; height: 30px; padding: 0; margin: 0 0 0 6px;
-    position: relative; top: 1px;
+    flex: 0 0 auto;
+    width: 32px; height: 32px; padding: 0; margin: 0 0 0 8px; top: 0;
+    position: relative;
     background: var(--dt-cream); border: 2px solid var(--dt-ink);
-    cursor: pointer; text-align: center;
+    cursor: pointer;
 }
 .search .clear-button svg { display: none; }
-.search .clear-button::before {
-    content: '\2715';          /* heavy multiplication X */
-    color: #c0302a; font-size: 18px; font-weight: 900; line-height: 26px;
-    font-family: 'Nunito', Arial, sans-serif;
+/* the X is two bars rotated 45deg about the exact middle of the box */
+.search .clear-button::before,
+.search .clear-button::after {
+    content: '';
+    position: absolute; left: 50%; top: 50%;
+    width: 16px; height: 3px; margin: -1.5px 0 0 -8px;
+    background: #c0302a;
 }
+.search .clear-button::before { transform: rotate(45deg); }
+.search .clear-button::after  { transform: rotate(-45deg); }
 .search .clear-button:hover { background: var(--dt-yellow); }
