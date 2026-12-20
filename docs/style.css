@@ -9,11 +9,11 @@
     --dt-sheet: #d3d3d3;      /* the grey sheet */
     --dt-cream: #efe3c3;      /* menu buttons / bottom strip */
     --dt-cream-dk: #dccb9f;
-    --dt-grass: #5b8a3c;      /* the scenery behind the sheets */
+    --dt-backdrop: #2a2a2a;   /* neutral backdrop behind the sheets */
     --dt-yellow: #f5c21b;     /* logo yellow */
 }
 
-html, body { background: var(--dt-grass); }
+html, body { background: var(--dt-backdrop); }
 body {
     font-family: 'Nunito', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
     color: var(--dt-ink);
