@@ -1,0 +1,11 @@
+.sidebar-nav > ul > li {
+    color: #e8a33d;
+}
+
+.app-name {
+    max-width: 240px;
+}
+
+code {
+    color: #e8a33d;
+}
