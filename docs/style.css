@@ -119,3 +119,13 @@ input[type=search] {
 
 .alert { display: block; padding: 1em 1.8em; font-size: .9em; margin: .4em 0; border: 3px solid var(--dt-ink); }
 .alert-error { background: var(--dt-red); color: var(--dt-ink); }
+
+/* Sidebar entries wrap instead of being cut off with "..." */
+.sidebar ul li a {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+    padding: .35em 12px .35em 0;
+}
+.sidebar .sidebar-nav { line-height: 1.35; }
