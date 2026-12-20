@@ -13,6 +13,7 @@
     --dt-yellow: #f5c21b;     /* logo yellow */
 }
 
+:root { color-scheme: light only; }
 html, body { background: var(--dt-backdrop); }
 body {
     font-family: 'Nunito', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
