@@ -14,3 +14,17 @@
 code {
     color: #e8a33d;
 }
+
+/* Logo first, search box under it (the search plugin puts the box above the logo) */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar > .app-name {
+    order: -2;
+}
+
+.sidebar > .search {
+    order: -1;
+}
