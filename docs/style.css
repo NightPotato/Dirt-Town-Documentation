@@ -9,12 +9,15 @@
     --dt-sheet: #e1cd88;      /* mean colour of the game paper */
     --dt-cream: #efe3c3;      /* menu buttons / bottom strip */
     --dt-cream-dk: #dccb9f;
-    --dt-backdrop: #2a2a2a;   /* neutral backdrop behind the sheets */
+    --dt-backdrop: #2e261c;   /* dark brown paper behind the sheets */
     --dt-yellow: #f5c21b;     /* logo yellow */
 }
 
 :root { color-scheme: light only; }
-html, body { background: var(--dt-backdrop); }
+html, body {
+    background-color: var(--dt-backdrop);
+    background-image: repeating-linear-gradient(90deg, rgba(255, 230, 170, .035) 0 1px, transparent 1px 5px);
+}
 body {
     font-family: 'Nunito', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
     color: var(--dt-ink);
