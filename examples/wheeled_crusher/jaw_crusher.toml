@@ -1,0 +1,833 @@
+# The game's wheeled crusher, a towed single toggle jaw crusher on a tandem of flotation tyres, as a mod item, every
+# figure the game's own (data/machines/wheeled_crusher.toml and trailers.toml in the game's source). Its frame on four
+# tyres on a walking beam each side, coupled by any pin hitch, standing on its drawbar's crank jack, a foot on a posed
+# slider a hand ram winds from the crank's panel, which a set-down winds to the ground as the game's stand winds its jack
+# (`[tow_eye] jack`), and on four legs, each a pad on a gimbal under a leg on a slider on an outrigger on a slider out
+# from the frame, every joint posed, so each is a part of the frame's one body moved in its shape as the game's are,
+# every one worked by a ram its step script asks while the engine runs, and with it stopped through the run a site's
+# start begins, as the game's, each pad turned toward the ground under it whatever runs. The control box's switch
+# starts the engine and the level button's toggle stands it on its legs by the game's level button's run, which its
+# step script runs; a site's own, loose, latches it from the start. Its main belt and its jaw's intake run with the
+# engine, spun up over the game's `spin_up_s` by the step script. The hopper, the plate across its mouth, the jaw's
+# chamber and the body are plates of the frame the grains meet, the plate passing the rocks and, where the crusher is
+# simulated, the grains; the hopper's load record drains out of its mouth as grains into the chamber, where the intake
+# takes them low between the dies and lays them crushed on the main belt, which pours them off its head. Its boards walk
+# a rock body down to the mouth, its shaker hops the rocks in the hopper and the chamber, and its jaw takes one whole,
+# or breaks one too big, and chews it onto the belt.
+#
+# One frame for every position: the item's, the game crusher's own, +x the left, +y up, +z toward the drawbar, its
+# origin on the ground under the tandem's midpoint, level and empty.
+
+name = "Wheeled crusher"
+
+[scripts]
+step = "jaw_crusher.luau"   # step(dt), on the game that simulates the crusher: the belt's, shaker's, jaw's and boards' spin-up, the level button's run of the legs, the pads and the jack, and start(how), the site's placed run and the crank's reading
+render = "jaw_crusher_render.luau"   # render(dt), on every game: the swing jaw, the flywheels and the hopper's shake by the shaft's share, the level button and the outriggers' rams' middle stages
+
+[tune]
+lift = { value = -0.02, min = -0.2, max = 0.5 }          # m the frame stands level over where its tyres just touch the ground ([legs] lift_m)
+tolerance = { value = 0.01, min = 0.001, max = 0.1 }     # m each corner stands within that ([legs] tolerance_m)
+pad_max = { value = 15, min = 0, max = 20 }              # degrees each pad tilts off the frame's level, within its gimbal's stops ([legs] pad_max_deg)
+pad_rate = { value = 60, min = 1, max = 90 }             # degrees a second it turns to the ground, within its rams' rate ([legs] pad_rate_deg)
+spin_up = { value = 4.0, min = 0.1, max = 30.0 }         # s the belt takes to its full speed once the engine runs, and to stop after ([run] spin_up_s)
+starved_s = { value = 3.0, min = 0.0, max = 60.0 }       # s of running the empty jaw takes and breaks nothing with rocks in the hopper before the hopper's kick is boosted ([run] starved_s)
+hop_starved = { value = 2.0, min = 0.0, max = 4.0 }      # the boost on the kick then ([run] hop_starved)
+jaw_rpm = { value = 280, min = 1, max = 2000 }           # the eccentric shaft's revs at full run ([run] jaw_rpm), which the flywheels turn at
+swing = { value = 2.0, min = 0.0, max = 20.0 }           # degrees the swing jaw rocks either way at full run ([run] swing_deg)
+shake_mm = { value = 15, min = 0, max = 100 }            # the hopper's shake circle across its motor's axis ([run] shake_mm)
+shake_hz = { value = 12, min = 0, max = 60 }             # its turns a second ([run] shake_hz)
+shake_up = { value = 0.954, min = -1, max = 1 }          # the motor's axis, up and along +z ([run] shake_axis)
+shake_along = { value = 0.298, min = -1, max = 1 }
+
+# The game's wheeled_crusher.mesh, far copy and walk surface, copies of data/machines' files, and the item's own rig,
+# which poses the four tyres at their hubs. The asset's origin and axes are the item's. Its colours are the file's [body];
+# the tyres' colour is [wheels] color below. The frame is drawn by the mesh's `body` and every part hanging from it, the
+# hopper, the belts and the jaw at their binds; each outrigger by its `slide_*`, its ram's middle stage `stage_*` slid
+# half as far by the render script, each leg by its `jack_*` and its pad by `pad_*`; the drawbar jack's foot by
+# `jack_leg`; the main belt's segments and pulleys by its sim. The rig is
+# the game's crusher rig, its `[loop.main]` the belt's, with the item's tyre rows after it. The walk surface's hulls all
+# stand on the frame.
+[model]
+file = "wheeled_crusher.mesh"
+rig = "jaw_crusher_rig.toml"
+coarse = "wheeled_crusher.coarse"
+walk = "wheeled_crusher.walk.toml"
+color = [0.66, 0.165, 0.115]
+trim = [0.20, 0.195, 0.19]
+
+# The frame, the game's whole 15 t at its centre of mass, whatever its legs, outriggers and jack do: they are posed
+# parts of it below, moving in its one shape as the game's frame carries them (`Trailer::shapeFrame`), with no mass of
+# their own. Its own shapes are the game's frame's boxes but for the feet and the jack's: the rails, the drawbar, the
+# body's `load_boxes`, the hopper's plates (`wheeledHopperParts`) and the jaw chamber's five (`wheeledChamberParts`),
+# worked out from the file's [hopper] and [jaw], 24 boxes, every one but the drawbar meeting the grains as the game's
+# frame's do (`Trailer::grainParts`); then its posed parts', the jack's foot and each pad's plate and column, after
+# its own in the order of their body rows. The plate across the mouth is the game's: a loose rock passes it on
+# every peer and the grains where the crusher is simulated, resting on it on a copy, solid to a log or a machine's
+# part, and the walker stands on it (`passes`, `walk`). Its inertia is the game's frame's as `Trailer::init` has Jolt
+# work it out, stated as the game's 33 boxes in the game's order, the mouth's plate among them, the legs up, the
+# outriggers in and the jack's foot where a set-down on flat ground winds it; the game's own takes its jack where its
+# stand wound it, so on a slope the two differ by that foot's few centimetres. Friction and damping as
+# `Trailer::init`'s. The funnel's eight boards carry what rock or log lies on them down to the mouth at [run]
+# walk_mps, 0.3 m/s, by the share the step script runs them at, as the game's shaking boards: each its board's slope
+# from the mouth's edge to the funnel's top, the sides at 42.2 degrees and the ends at 28.9 from the mouth to the rim,
+# its flare with it, in the frame (`carries`; the game's `World::crushMaterial`).
+[[body]]
+name = "frame"
+part = "body"
+mass = 15000                               # [frame] mass
+center_of_mass = [0.0, 1.85, 0.30]         # [frame] center_of_mass
+friction = 0.6
+damping = { linear = 0.05, angular = 0.2 }
+gripped = false                            # no thumb or claw grips it, as the game's frame (notes/wheeled_crusher.md's "A thumb on the hopper")
+inertia_box = [
+  { box = [0.65, 0.16, 2.875], at = [0.0, 1.02, 0.075] },   # rails
+  { box = [0.25, 0.07, 1.175], at = [0.0, 1.00, 4.125] },   # drawbar
+  { box = [0.15, 0.25, 0.15], at = [0.0, 0.25, 3.25] },   # the jack's foot wound to the flat ground's 0.70 m
+  { box = [0.27, 0.45, 1.55], at = [1.12, 1.89, 0.15] },   # load_boxes
+  { box = [0.27, 0.45, 1.55], at = [-1.12, 1.89, 0.15] },   # load_boxes
+  { box = [0.85, 0.45, 0.425], at = [0.0, 1.89, -0.975] },   # load_boxes
+  { box = [0.85, 0.45, 0.575], at = [0.0, 1.89, 1.125] },   # load_boxes
+  { box = [1.39, 0.69, 0.61], at = [0.0, 1.93, 2.31] },   # load_boxes
+  { box = [0.45, 0.30, 3.64], at = [0.0, 2.726, -4.779], rot_deg = [23.999754, 0.0, 0.0] },   # load_boxes
+  { box = [0.06, 0.06, 1.394], at = [0.92, 2.625, -2.749], rot_deg = [-1.96847856, 18.8302174, -0.32644406] },   # load_boxes
+  { box = [0.06, 0.06, 1.394], at = [-0.92, 2.625, -2.749], rot_deg = [-1.96847856, -18.8302174, 0.32644406] },   # load_boxes
+  { box = [0.03, 0.364588797, 1.40], at = [1.14015973, 2.62278318, 0.0], rot_deg = [0.0, 0.0, -47.7791634] },   # hopper
+  { box = [0.03, 0.364588797, 1.40], at = [-1.14015973, 2.62278318, 0.0], rot_deg = [0.0, 0.0, 47.7791634] },   # hopper
+  { box = [1.39, 0.490560889, 0.03], at = [0.0, 2.61900926, 0.989982843], rot_deg = [60.0378113, 0.0, 0.0] },   # hopper
+  { box = [1.39, 0.490560889, 0.03], at = [0.0, 2.61900926, -0.989982843], rot_deg = [-60.0378113, 0.0, 0.0] },   # hopper
+  { box = [0.03, 0.125000015, 1.80], at = [1.48899996, 2.97200036, 0.0], rot_deg = [0.0, 0.0, -36.8698845] },   # hopper
+  { box = [0.03, 0.125000015, 1.80], at = [-1.48899996, 2.97200036, 0.0], rot_deg = [0.0, 0.0, 36.8698845] },   # hopper
+  { box = [1.54, 0.223606795, 0.03], at = [0.0, 2.96316743, 1.61341631], rot_deg = [63.4349327, 0.0, 0.0] },   # hopper
+  { box = [1.54, 0.223606795, 0.03], at = [0.0, 2.96316743, -1.61341631], rot_deg = [-63.4349327, 0.0, 0.0] },   # hopper
+  { box = [0.85, 0.03, 0.55], at = [0.0, 2.37, 0.0] },   # the plate across the mouth
+  { box = [0.85, 0.542517245, 0.05], at = [0.0, 1.81294978, -0.41200313], rot_deg = [-19.937994, 0.0, 0.0] },   # chamber
+  { box = [0.85, 0.586685538, 0.05], at = [0.0, 1.80528486, 0.303464532], rot_deg = [29.6237507, 0.0, 0.0] },   # chamber
+  { box = [0.03, 0.570000052, 0.650000036], at = [-0.88, 1.7700001, 0.0] },   # chamber
+  { box = [0.03, 0.570000052, 0.650000036], at = [0.88, 1.7700001, 0.0] },   # chamber
+  { box = [0.91, 0.03, 0.175], at = [0.0, 1.17000008, -0.105] },   # chamber
+  { box = [0.34, 0.0375, 0.34], at = [1.2, 0.5375, -2.55] },   # pad
+  { box = [0.065, 0.25, 0.065], at = [1.2, 0.75, -2.55] },   # column
+  { box = [0.34, 0.0375, 0.34], at = [-1.2, 0.5375, -2.55] },   # pad
+  { box = [0.065, 0.25, 0.065], at = [-1.2, 0.75, -2.55] },   # column
+  { box = [0.34, 0.0375, 0.34], at = [1.2, 0.5375, 3.05] },   # pad
+  { box = [0.065, 0.25, 0.065], at = [1.2, 0.75, 3.05] },   # column
+  { box = [0.34, 0.0375, 0.34], at = [-1.2, 0.5375, 3.05] },   # pad
+  { box = [0.065, 0.25, 0.065], at = [-1.2, 0.75, 3.05] },   # column
+]
+shape = [
+  { box = [0.65, 0.16, 2.875], at = [0.0, 1.02, 0.075], grains = true },   # [frame] rails_half at rails_at
+  { box = [0.25, 0.07, 1.175], at = [0.0, 1.00, 4.125], radius = 0.05 },   # [frame] drawbar_half at drawbar_at, a plain box at Jolt's rounding as the game's
+  { box = [0.27, 0.45, 1.55], at = [1.12, 1.89, 0.15], grains = true },    # [frame] load_boxes: the jaw section's left cheek
+  { box = [0.27, 0.45, 1.55], at = [-1.12, 1.89, 0.15], grains = true },   # its right cheek
+  { box = [0.85, 0.45, 0.425], at = [0.0, 1.89, -0.975], grains = true },  # its steel behind the swing die
+  { box = [0.85, 0.45, 0.575], at = [0.0, 1.89, 1.125], grains = true },   # ahead of the fixed die
+  { box = [1.39, 0.69, 0.61], at = [0.0, 1.93, 2.31], grains = true },     # the power pack
+  { box = [0.45, 0.30, 3.64], at = [0.0, 2.726, -4.779], rot_deg = [23.999754, 0.0, 0.0], grains = true },          # the conveyor's truss
+  { box = [0.06, 0.06, 1.394], at = [0.92, 2.625, -2.749], rot_deg = [-1.96847856, 18.8302174, -0.32644406], grains = true, radius = 0.05 },  # its left stay
+  { box = [0.06, 0.06, 1.394], at = [-0.92, 2.625, -2.749], rot_deg = [-1.96847856, -18.8302174, 0.32644406], grains = true, radius = 0.05 }, # its right stay
+  { box = [0.03, 0.364588797, 1.40], at = [1.14015973, 2.62278318, 0.0], rot_deg = [0.0, 0.0, -47.7791634], grains = true, carries = [-0.2222, -0.2016, 0.0] },    # [hopper]: the funnel's left side
+  { box = [0.03, 0.364588797, 1.40], at = [-1.14015973, 2.62278318, 0.0], rot_deg = [0.0, 0.0, 47.7791634], grains = true, carries = [0.2222, -0.2016, 0.0] },    # its right side
+  { box = [1.39, 0.490560889, 0.03], at = [0.0, 2.61900926, 0.989982843], rot_deg = [60.0378113, 0.0, 0.0], grains = true, carries = [0.0, -0.145, -0.2626] },        # its front end
+  { box = [1.39, 0.490560889, 0.03], at = [0.0, 2.61900926, -0.989982843], rot_deg = [-60.0378113, 0.0, 0.0], grains = true, carries = [0.0, -0.145, 0.2626] },      # its rear end
+  { box = [0.03, 0.125000015, 1.80], at = [1.48899996, 2.97200036, 0.0], rot_deg = [0.0, 0.0, -36.8698845], grains = true, carries = [-0.2222, -0.2016, 0.0] },       # the left flare
+  { box = [0.03, 0.125000015, 1.80], at = [-1.48899996, 2.97200036, 0.0], rot_deg = [0.0, 0.0, 36.8698845], grains = true, carries = [0.2222, -0.2016, 0.0] },       # the right flare
+  { box = [1.54, 0.223606795, 0.03], at = [0.0, 2.96316743, 1.61341631], rot_deg = [63.4349327, 0.0, 0.0], grains = true, carries = [0.0, -0.145, -0.2626] },     # the front flare
+  { box = [1.54, 0.223606795, 0.03], at = [0.0, 2.96316743, -1.61341631], rot_deg = [-63.4349327, 0.0, 0.0], grains = true, carries = [0.0, -0.145, 0.2626] },   # the rear flare
+  { box = [0.85, 0.03, 0.55], at = [0.0, 2.37, 0.0], grains = true, passes = ["rocks", "grains"], walk = true },   # the plate across the mouth
+  { box = [0.85, 0.542517245, 0.05], at = [0.0, 1.81294978, -0.41200313], rot_deg = [-19.937994, 0.0, 0.0], grains = true },    # [jaw]: the fixed die
+  { box = [0.85, 0.586685538, 0.05], at = [0.0, 1.80528486, 0.303464532], rot_deg = [29.6237507, 0.0, 0.0], grains = true },     # the swing die at rest
+  { box = [0.03, 0.570000052, 0.650000036], at = [-0.88, 1.7700001, 0.0], grains = true },                                       # the chamber's right cheek
+  { box = [0.03, 0.570000052, 0.650000036], at = [0.88, 1.7700001, 0.0], grains = true },                                        # its left cheek
+  { box = [0.91, 0.03, 0.175], at = [0.0, 1.17000008, -0.105], grains = true },                                     # the plate under the dies
+]
+
+# The drawbar's crank jack's foot, [frame] jack_half at jack_at with the leg wound up, its underside 0.70 m up, and the
+# model's inner leg above it: a posed part of the frame, Jolt's rigid contact on the ground as the game's foot in its
+# frame's shape, which lifts the nose as the leg is wound into the ground.
+[[body]]
+name = "jack"
+part = "jack_leg"
+origin = [0.0, 0.95, 3.25]                 # [frame] jack_at
+shape = [
+  { box = [0.15, 0.25, 0.15], at = [0.0, 0.95, 3.25] },   # [frame] jack_half
+]
+
+# The outriggers, each an inner box section sleeved in a cross member through the rails, the mesh's `slide_*`: run out
+# along the frame's ±x by its ram before its leg goes down ([legs] out_m 0.60). Rear left, rear right, front left,
+# front right, the game's order. Posed parts of the frame with no shape, as the game's outriggers have none.
+[[body]]
+name = "out_rl"
+part = "slide_rl"
+origin = [1.2, 1.03, -2.55]
+
+[[body]]
+name = "out_rr"
+part = "slide_rr"
+origin = [-1.2, 1.03, -2.55]
+
+[[body]]
+name = "out_fl"
+part = "slide_fl"
+origin = [1.2, 0.78, 3.05]
+
+[[body]]
+name = "out_fr"
+part = "slide_fr"
+origin = [-1.2, 0.78, 3.05]
+
+# The legs, each its inner tube, the mesh's `jack_*`, posed down its outrigger, its origin the pad's underside's middle
+# wound up ([legs] x, z, foot_up), with no shape: the foot is its pad's.
+[[body]]
+name = "leg_rl"
+part = "jack_rl"
+origin = [1.2, 0.50, -2.55]
+
+[[body]]
+name = "leg_rr"
+part = "jack_rr"
+origin = [-1.2, 0.50, -2.55]
+
+[[body]]
+name = "leg_fl"
+part = "jack_fl"
+origin = [1.2, 0.50, 3.05]
+
+[[body]]
+name = "leg_fr"
+part = "jack_fr"
+origin = [-1.2, 0.50, 3.05]
+
+# Each leg's foot, the mesh's `pad_*`, on its ball [legs] pad_pivot over the pad's underside, the body's origin, where it
+# swivels on a posed gimbal under its leg as the game's pad does: the game's foot in its frame's shape, the pad [legs]
+# foot_half across and `kWheeledPadThick` 0.075 m thick and the column up the leg `kWheeledLegHalf` each way across and
+# foot_half's 0.5 m up from the underside, both turned with the pad, as the game turns both, in the game's order.
+[[body]]
+name = "pad_rl"
+part = "pad_rl"
+origin = [1.2, 0.56, -2.55]
+shape = [
+  { box = [0.34, 0.0375, 0.34], at = [1.2, 0.5375, -2.55] },
+  { box = [0.065, 0.25, 0.065], at = [1.2, 0.75, -2.55] },
+]
+
+[[body]]
+name = "pad_rr"
+part = "pad_rr"
+origin = [-1.2, 0.56, -2.55]
+shape = [
+  { box = [0.34, 0.0375, 0.34], at = [-1.2, 0.5375, -2.55] },
+  { box = [0.065, 0.25, 0.065], at = [-1.2, 0.75, -2.55] },
+]
+
+[[body]]
+name = "pad_fl"
+part = "pad_fl"
+origin = [1.2, 0.56, 3.05]
+shape = [
+  { box = [0.34, 0.0375, 0.34], at = [1.2, 0.5375, 3.05] },
+  { box = [0.065, 0.25, 0.065], at = [1.2, 0.75, 3.05] },
+]
+
+[[body]]
+name = "pad_fr"
+part = "pad_fr"
+origin = [-1.2, 0.56, 3.05]
+shape = [
+  { box = [0.34, 0.0375, 0.34], at = [-1.2, 0.5375, 3.05] },
+  { box = [0.065, 0.25, 0.065], at = [-1.2, 0.75, 3.05] },
+]
+
+# Every joint below is posed: it goes where its ram's stroke goes at its rate and yields to nothing, as the game's
+# legs, outriggers, pads and jack are moved a step a tick and laid into the frame's shape.
+[[joint]]
+name = "out_rl"
+kind = "slider"
+posed = true
+parent = "frame"
+child = "out_rl"
+at = [1.2, 1.03, -2.55]
+axis = [1.0, 0.0, 0.0]
+min = 0
+max = 0.60                                 # [legs] out_m
+
+[[joint]]
+name = "out_rr"
+kind = "slider"
+posed = true
+parent = "frame"
+child = "out_rr"
+at = [-1.2, 1.03, -2.55]
+axis = [-1.0, 0.0, 0.0]
+min = 0
+max = 0.60
+
+[[joint]]
+name = "out_fl"
+kind = "slider"
+posed = true
+parent = "frame"
+child = "out_fl"
+at = [1.2, 0.78, 3.05]
+axis = [1.0, 0.0, 0.0]
+min = 0
+max = 0.60
+
+[[joint]]
+name = "out_fr"
+kind = "slider"
+posed = true
+parent = "frame"
+child = "out_fr"
+at = [-1.2, 0.78, 3.05]
+axis = [-1.0, 0.0, 0.0]
+min = 0
+max = 0.60
+
+# Each leg down its outrigger's -y from wound up, [legs] travel.
+[[joint]]
+name = "leg_rl"
+kind = "slider"
+posed = true
+parent = "out_rl"
+child = "leg_rl"
+at = [1.2, 0.50, -2.55]
+axis = [0.0, -1.0, 0.0]
+min = 0
+max = 1.00                                 # [legs] travel
+
+[[joint]]
+name = "leg_rr"
+kind = "slider"
+posed = true
+parent = "out_rr"
+child = "leg_rr"
+at = [-1.2, 0.50, -2.55]
+axis = [0.0, -1.0, 0.0]
+min = 0
+max = 1.00
+
+[[joint]]
+name = "leg_fl"
+kind = "slider"
+posed = true
+parent = "out_fl"
+child = "leg_fl"
+at = [1.2, 0.50, 3.05]
+axis = [0.0, -1.0, 0.0]
+min = 0
+max = 1.00
+
+[[joint]]
+name = "leg_fr"
+kind = "slider"
+posed = true
+parent = "out_fr"
+child = "leg_fr"
+at = [-1.2, 0.50, 3.05]
+axis = [0.0, -1.0, 0.0]
+min = 0
+max = 1.00
+
+# The jack's leg down the frame's -y from wound up, [frame] leg_travel: the eye's `jack`, which a set-down winds to meet
+# the ground where the game's trailers' stand pitches the frame onto it.
+[[joint]]
+name = "jack"
+kind = "slider"
+posed = true
+parent = "frame"
+child = "jack"
+at = [0.0, 0.95, 3.25]
+axis = [0.0, -1.0, 0.0]
+min = 0
+max = 1.00                                 # [frame] leg_travel
+
+# Each pad's ball, a gimbal under its leg at the pad's origin: turned about the frame's y, then z, then x, each by a
+# hand ram the step script asks, so the three stand the pad at any turn the game's `WheeledCrusherWorks::pad` holds,
+# its twist about its own up included; the stops past `pad_max_deg` on the turns about z and x.
+
+[[joint]]
+name = "pad_rl"
+kind = "gimbal"
+posed = true
+parent = "leg_rl"
+child = "pad_rl"
+at = [1.2, 0.56, -2.55]
+axes = [
+  { name = "yaw", axis = [0.0, 1.0, 0.0], min_deg = -10, max_deg = 10 },
+  { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -20, max_deg = 20 },
+  { name = "pitch", axis = [1.0, 0.0, 0.0], min_deg = -20, max_deg = 20 },
+]
+
+[[joint]]
+name = "pad_rr"
+kind = "gimbal"
+posed = true
+parent = "leg_rr"
+child = "pad_rr"
+at = [-1.2, 0.56, -2.55]
+axes = [
+  { name = "yaw", axis = [0.0, 1.0, 0.0], min_deg = -10, max_deg = 10 },
+  { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -20, max_deg = 20 },
+  { name = "pitch", axis = [1.0, 0.0, 0.0], min_deg = -20, max_deg = 20 },
+]
+
+[[joint]]
+name = "pad_fl"
+kind = "gimbal"
+posed = true
+parent = "leg_fl"
+child = "pad_fl"
+at = [1.2, 0.56, 3.05]
+axes = [
+  { name = "yaw", axis = [0.0, 1.0, 0.0], min_deg = -10, max_deg = 10 },
+  { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -20, max_deg = 20 },
+  { name = "pitch", axis = [1.0, 0.0, 0.0], min_deg = -20, max_deg = 20 },
+]
+
+[[joint]]
+name = "pad_fr"
+kind = "gimbal"
+posed = true
+parent = "leg_fr"
+child = "pad_fr"
+at = [-1.2, 0.56, 3.05]
+axes = [
+  { name = "yaw", axis = [0.0, 1.0, 0.0], min_deg = -10, max_deg = 10 },
+  { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -20, max_deg = 20 },
+  { name = "pitch", axis = [1.0, 0.0, 0.0], min_deg = -20, max_deg = 20 },
+]
+
+
+# The control box's switch, the engine's, and the legs' button made a toggle: on stands it level on its legs, off
+# raises them, worked only while the engine runs, and latched by the step script's start on a site's own. Each says at
+# the panel what the game's crusher says there, in its order. The crank, at the jack 0.8 m up as the game's
+# (Towed::legAt), worked with the Trailer jack keys within its panel's 2.0 m across and 2.0 m up or down, the game's
+# crank's reach (World::kJackReach), where it stands nearer than any trailer's crank (World::crankHeld), said as the
+# game's trailers' crank is: by the drawbar while the foot bears off a pin, else by the support leg.
+[[control]]
+name = "switch"
+label = "Engine"
+kind = "toggle"
+prompts = [
+  { when = "switch.value", text = "stop the crusher" },
+  { text = "start the crusher" },
+]
+
+[[control]]
+name = "legs"
+label = "Legs"
+kind = "toggle"
+needs = "engine.running"
+prompts = [
+  { when = ["not engine.running", "not switch.value"], text = "start the crusher to work its legs" },
+  { when = "not engine.running", text = "the crusher's engine is starting" },
+  { when = "legs.value", text = "raise the crusher's legs" },
+  { text = "level the crusher on its legs" },
+]
+
+[[control]]
+name = "jack"
+label = "Support leg"
+kind = "axis"
+ends = ["raise", "lower"]
+prompts = [
+  { when = "jack_bears.value", text = ["lower it", "raise the wheeled crusher's drawbar"] },
+  { text = ["raise it", "lower the wheeled crusher's support leg"] },
+]
+
+# The control box and the level button on the left side panel, [panel] control_at, button_at and reach, a panel each:
+# the box first while the crusher is stopped, since the button waits on the engine, and once it runs the one a player
+# stands nearer, kept until the other stands 0.3 m nearer, as the game's stations; the item's panel reaches 2.5 m up or
+# down, the game's reach_up.
+[[panel]]
+name = "box"
+body = "frame"
+at = [1.48, 1.72, 0.50]
+reach = 1.4
+controls = ["switch"]
+lead = "not switch.value"
+
+[[panel]]
+name = "button"
+body = "frame"
+at = [1.49, 1.75, 1.54]
+reach = 1.4
+controls = ["legs"]
+
+[[panel]]
+name = "crank"
+body = "frame"
+at = [0.0, 0.8, 3.25]
+reach = 2.0
+reach_up = 2.0
+controls = ["jack"]
+
+# The power pack's engine, cranked and stopped by the switch, at the file's [engine] revs and start, its revs settling
+# from idle toward rated by the shaft's share as it spins up, as the game's crusher holds them by its `runShare`; water
+# over its flood box, trailers.toml's [drive] flood_center and flood_half, stalls it as the game's.
+[[engine]]
+name = "engine"
+run = "switch.value"
+revs = "shaft.value"
+start_s = 2.0
+idle_rpm = 900
+rated_rpm = 1900
+flood = { at = [0.0, 0.845, 0.75], half = [0.35, 0.075, 0.8] }
+
+# The outriggers' rams, at [legs] out_rate, hand rams the step script alone asks, and only while the engine runs or the
+# site's placed run lasts, as the game's legs run off its engine's pump but through that run: each runs at its rate
+# whatever else runs, as the game's legs do.
+[[ram]]
+name = "out_rl_ram"
+joint = "out_rl"
+pump = "hand"
+rate = 0.50                                # [legs] out_rate
+
+[[ram]]
+name = "out_rr_ram"
+joint = "out_rr"
+pump = "hand"
+rate = 0.50
+
+[[ram]]
+name = "out_fl_ram"
+joint = "out_fl"
+pump = "hand"
+rate = 0.50
+
+[[ram]]
+name = "out_fr_ram"
+joint = "out_fr"
+pump = "hand"
+rate = 0.50
+
+# The legs' rams, at [legs] rate, hand rams the step script's alone as the outriggers'.
+[[ram]]
+name = "leg_rl_ram"
+joint = "leg_rl"
+pump = "hand"
+rate = 0.10                                # [legs] rate
+
+[[ram]]
+name = "leg_rr_ram"
+joint = "leg_rr"
+pump = "hand"
+rate = 0.10
+
+[[ram]]
+name = "leg_fl_ram"
+joint = "leg_fl"
+pump = "hand"
+rate = 0.10
+
+[[ram]]
+name = "leg_fr_ram"
+joint = "leg_fr"
+pump = "hand"
+rate = 0.10
+
+# The jack's screw, worked by the hand at the crank at [frame] leg_rate, positive winding it down, whatever runs.
+[[ram]]
+name = "jack_ram"
+joint = "jack"
+pump = "hand"
+ask = "jack.value"
+rate = 0.10                                # [frame] leg_rate
+
+# Each pad's three turns, hand rams the step script alone asks, on the game that simulates the crusher, toward the turn
+# the game's pad takes at [legs] pad_rate_deg, whatever runs, as the game's pads turn on every peer, a copy showing them
+# off the stream: at 90 degrees a second each, so no turn's share of the pad's 60 reaches a full ask.
+[[ram]]
+name = "pad_rl_yaw"
+joint = "pad_rl.yaw"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_rl_roll"
+joint = "pad_rl.roll"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_rl_pitch"
+joint = "pad_rl.pitch"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_rr_yaw"
+joint = "pad_rr.yaw"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_rr_roll"
+joint = "pad_rr.roll"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_rr_pitch"
+joint = "pad_rr.pitch"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_fl_yaw"
+joint = "pad_fl.yaw"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_fl_roll"
+joint = "pad_fl.roll"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_fl_pitch"
+joint = "pad_fl.pitch"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_fr_yaw"
+joint = "pad_fr.yaw"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_fr_roll"
+joint = "pad_fr.roll"
+pump = "hand"
+rate_deg = 90
+
+[[ram]]
+name = "pad_fr_pitch"
+joint = "pad_fr.pitch"
+pump = "hand"
+rate_deg = 90
+
+# The eccentric shaft's share of its full run, the game's `runShare`, which the step script spins up and down with the
+# engine and every row and script reads: the render script draws the jaw, the flywheels and the hopper's shake by it
+# and hears the crusher by it.
+[[value]]
+name = "shaft"
+
+# Whether the jack's foot bears, which its crank's prompt reads: off a pin and its underside within 5 cm of the ground
+# under it, as the game's caption reads a trailer's (`Towed::crankLine`), set by the step script.
+[[value]]
+name = "jack_bears"
+
+# The level button's run, the game's `WheeledCrusherWorks::level`: 0 up, 1 lowering, 2 levelling, 3 level, 4 raising,
+# set by the step script, which a save, a load and a peer taking it over go on from, as the game's state carries it.
+[[value]]
+name = "level"
+
+# The main belt under the jaw, up the conveyor to its head behind the crusher: the rig's [loop.main] in the frame, at the
+# game's [run] belt_speed and its [crush] main_area_m2, rider_lift_m, hood_front_m and hood_foot_m, what is laid on it
+# landing 0.3 m past its tail pulley as the chamber's foot drops it (`wheeledOutlet`). The jaw lays on it.
+[[belt]]
+name = "main"
+body = "frame"
+loop = "main"
+speed = 3.0
+area = 0.14
+rider_lift = 0.05
+hood = { front = 0.55, foot = -0.50 }
+drop = 0.3
+
+# The hopper's load record, the game's funnel (`wheeledHopperSection`): its floor the mouth's opening at [hopper]
+# mouth_y, its sides sloping out to top_half at top_y and standing to the rim, top_y plus flare's rise; its rear end a
+# wall leaning out from the mouth to the rim's end, top_half and flare_end out, and its front end a chute climbing to the
+# same, each end one slope from the mouth to the rim. Its mouth, the opening at mouth_half under the game's 6 cm plate,
+# drains the record into the chamber at [crush] draw_lps while the jaw runs, held back by the grains in the jaw's box.
+[[container]]
+name = "hopper"
+body = "frame"
+hopper = { floor_half_width = 0.85, rail_half_width = 1.39, floor_y = 2.40, knee_y = 2.89, rail_y = 3.09, front_z = -0.55, chute_z = 0.55, lip_z = 1.80, lip_rise = 0.69, front_lean_deg = 61.1013 }
+metal = true
+mouth = { at = [0.0, 2.34, 0.0], half = [0.85, 0.55], draw_lps = 120, into = "jaw" }
+
+# The jaw, the game's chamber (`World::jawOf`): across the mouth's opening from the dies' foot, a die's thickness under
+# the plate under them (`wheeledChamberLow`, 1.10 m), up to the mouth's plate at 2.40, taking what lies in its lowest
+# 0.52 m, up to `kWheeledTakeOver` over the dies' feet, and laying it as its fines on the main belt. Its rate does not
+# bind: the game's jaw takes a grain whenever the belt's segment has room.
+[[intake]]
+name = "jaw"
+body = "frame"
+at = [0.0, 1.75, 0.0]
+half = [0.85, 0.65, 0.55]
+take_depth = 0.52
+rate = 2000
+onto = "main"
+crush = true
+
+# The hopper's shake, the game's hop (`World::hopRocks`): the rocks in the funnel, the rim's footprint with its flares,
+# top_half plus flare (1.54 m) by top_half plus flare_end (1.80 m), from 0.2 m under the mouth's plate at mouth_y to
+# 1.5 m over the rim, and those fallen through the mouth into the jaw's chamber under its opening, down to the dies'
+# feet (`wheeledInHopper`, `also`), each counted and kicked once, kept awake and hopped while their underside stands
+# under the rim, 0.69 m over the plate. Its hop
+# is the game's [run] hop_mps, hop_s, hop_spin and hop_in, the step script boosting the kick by tune.hop_starved once the
+# jaw has starved for tune.starved_s, as the game's.
+[[shaker]]
+name = "shake"
+body = "frame"
+at = [0.0, 3.395, 0.0]                     # the box's middle, (2.19 - 0.2) / 2 over mouth_y 2.40
+half = [1.54, 1.195, 1.80]
+rim = 0.89                                 # over the box's floor: the rim, 0.69 over the plate
+also = [{ at = [0.0, 1.65, 0.0], half = [0.85, 0.55, 0.55] }]   # the chamber under the mouth's opening, from the dies' feet (`wheeledChamberLow`, 1.10 m) to the box
+hop_mps = 0.9
+hop_s = 0.35
+hop_spin = 0.8
+hop_in = 0.5
+metal = true                               # a rock falling onto the frame with its middle here knocks on metal, as on the game's hopper (`wheeledInHopper`)
+
+# The jaw's rock take, the game's (`World::jawRocks`): rock bodies at its mouth, its plate's middle at mouth_y, the rock
+# whose middle stands within reach of the mouth and whose underside stands from the dies' foot under the chamber's floor
+# (`wheeledChamberLow`, chamber) to lift over the plate; the lowest that fits taken whole and chewed onto the main belt
+# as its fines, counted toward the crush tasks, a bigger one lowest at the mouth broken into real pieces after break_s,
+# every figure the file's [crush] and [run], and the drawn chew between the file's [jaw] dies at a stroke of
+# 60 / jaw_rpm s, its swing side following the swing jaw's part as the render script rocks it.
+[[jaw]]
+name = "rock"
+body = "frame"
+onto = "main"
+at = [0.0, 2.40, 0.0]                      # [hopper] mouth_y
+half = [0.85, 0.55]                        # [hopper] mouth_half
+reach = 0.30                               # [crush] mouth_reach_m
+lift = 0.60                                # [crush] mouth_lift_m
+chamber = 1.30
+fit = [1.7, 2.1]                           # [crush] mouth_d_m, mouth_w_m
+whole_m3 = 0.8
+break_s = 1.5
+break_lift = 0.20                          # [crush] break_lift_m
+break_throw = 0.1
+rate_lps = 240
+yield = 2.0
+crush = true
+draw = { fixed_top = [2.34, -0.55], fixed_foot = [1.32, -0.18], swing_top = [2.34, 0.55], swing_foot = [1.32, -0.03], stroke_s = 0.2143, parts = 3, least_m3 = 0.8, swing = "swing_jaw" }   # stroke_s 60 / [run] jaw_rpm 280
+
+# The smoke's mouth while the engine runs, the file's [exhaust]: the straight stack on the power pack.
+[exhaust]
+part = "body"
+at = [-1.11, 3.45, 2.25]
+aim = [0.0, 1.0, 0.0]
+
+# The eye, [frame]'s keys of the game's file; like the game's wheeled crusher, it goes on the pins that take that one,
+# and not on the truck's lower pin. Its nose stands on the jack's leg, `jack`: the set-down winds it to the ground as the
+# game's stand winds its jack, reading the foot off the jack body's box, [frame] jack_half at jack_at, and the drawbar's
+# front underside off the frame's box reaching furthest forward, [frame] drawbar_half at drawbar_at.
+[tow_eye]
+like = "wheeled_crusher"
+jack = "jack"
+eye = [0.0, 1.04, 5.30]
+reach = 0.3
+reach_y = 0.5
+draw_rate = 0.5
+yaw_max_deg = 75
+pitch_max_deg = 25
+roll_max_deg = 15
+
+# The tyres, the game's file's [wheels] sizes on trailers.toml's [wheels] and [soil]: four flotation tyres, none driven,
+# all braked at brake_torque by the carrier's pedal while coupled and whole set down.
+[wheels]
+brake_torque = 12000
+radius = 0.672
+width = 0.60
+rim_radius = 0.337
+mass = 150
+tyre_freq = 2.0
+tyre_damping = 0.5
+friction = 1.0
+wear = 3
+tyre_pressure = 120
+shear_gain = 5
+color = [0.035, 0.035, 0.04]
+rolling_resistance = 0.03
+compact_depth = 0.6
+
+# The tandem, [wheels] axle_z and hub_y, each axle a mirrored pair half `track` out, the right wheel first, on a walking
+# beam each side.
+[[axle]]
+name = "front_axle"
+body = "frame"
+z = 0.78
+y = 0.672
+track = 2.00
+mount = "tyre"
+
+[[axle]]
+name = "rear_axle"
+body = "frame"
+z = -0.78
+y = 0.672
+track = 2.00
+mount = "tyre"
+
+[[bogie]]
+name = "tandem"
+axles = ["front_axle", "rear_axle"]
+pitch_max_deg = 15                         # [wheels] bogie_max_deg
+rate = 0.6                                 # [wheels] bogie_rate, rad/s
+
+# The eyes a chain hooks on, the game's [[recovery]].
+[[recovery]]
+body = "frame"
+side = "front"
+at = [0.0, 1.04, 5.30]
+drawn = false
+
+[[recovery]]
+body = "frame"
+side = "rear"
+at = [0.55, 0.90, -2.75]
+
+[[recovery]]
+body = "frame"
+side = "rear"
+at = [-0.55, 0.90, -2.75]
+
+# Its sounds, the game crusher's own (data/audio.toml's [wheeled_crusher] and [tools.wheeled_crusher] in the game's
+# source): the engine, the medium loader's model and idle loop under the owner's high revs, which its `revs` takes it
+# toward by the shaft's share, heard at that share's load by the render script; its start take; the crushing loop over
+# it, which the render script plays by that share; and the rock in the jaw's loop over that, which it
+# plays by the same share while the jaw chews a rock.
+[[engine_voice]]
+name = "engine_voice"
+engine = "engine"
+gain = 0.242
+load_lift = 0.55
+cylinders = 6
+strokes = 4
+ignition = "compression"
+firing_order = [1, 5, 3, 6, 2, 4]
+runners_m = [0.70, 0.52, 0.34, 0.32, 0.50, 0.68]
+pipe_m = 1.1
+muffler_m = 0.55
+muffler_area = 5.0
+stack_m = 0.9
+packing_hz = 1400
+outlet_hz = 1450
+knock = 1.0
+block_modes_hz = [600, 1050, 1700, 2600, 3900]
+valves = 1.0
+turbo = 1.1
+spool_s = 0.7
+fan = 1.3
+wander = 0.012
+samples = [{ file = "engine_medium_loader_1.wav", rpm = 651 }, { file = "engine_crusher_1.wav", rpm = 1794 }]
+sample_gain = 0.71
+sample_load_db = 3.0
+start = { file = "rock_crush_start.wav", gain = 1.4, fade_s = 0.3 }
+
+[[loop_voice]]
+name = "crushing"
+file = "rock_crushing.wav"
+gain = 1.0                                 # crushing_gain
+
+[[loop_voice]]
+name = "crushing_rock"
+file = "rock_crushing_active.wav"
+gain = 5.4                                 # crushing_rock_gain

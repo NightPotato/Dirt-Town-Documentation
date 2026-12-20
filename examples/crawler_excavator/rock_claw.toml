@@ -1,0 +1,274 @@
+# The game's excavator's rock claw, `rock_claw`, as a mod item (notes/excavator.md's "The rock claw"): a tool every S70
+# quick coupler pins, the game's excavator's and an item's [coupler] alike, built of the game claw's four bodies, its
+# frame with the S pins, the rotor that turns on the ring under it and the two jaws on the rotor, each on its hinge and
+# its ram, worked from the carrier's seat by two controls on the game's Thumb and Tiltrotator turn keys. Every figure is
+# the game's own: data/machines/rock_claw.toml in the game's source laid over excavator.toml, through
+# ExcavatorBucket::init and buildClaw, its rams the thumb's ([arm] thumb_*) and the tiltrotator's rotation's
+# ([tiltrotator] rotate_*), as ExcavatorBucket::driveClaw works them, and its catch the game's, [catch]. Let go, its
+# joints are locked where they stand as the game's are, the game's lock for every tool. What the game's claw does that
+# this file does not, its jaws linked on one stroke and locked whenever their lever rests while pinned, its rotor's hold
+# and its hoses, is listed in the mod's manual (mods/README.md's "crawler_excavator").
+#
+# One frame for every position: the frame body's own, the game's (Excavator::pinToBucket), the claw's pin frame turned a
+# half turn about z and lowered to the open teeth's level ([bucket] profile): +x the machine's left as it hangs, +y
+# toward the coupler's seat end, +z down the turning axis toward the teeth.
+
+name = "Rock claw"
+
+# The frame, ExcavatorBucket::init's tool body: the adapter, the rotator housing and the ring's upper race, [bucket] mass
+# with the bracket's share, its centre of mass where the game puts it (its boxes' and pins' middle drawn 145 kg of 450
+# toward the pins' middle, [bucket] bracket_mass), bearing on the ground at the game's edge ([bucket] sharpness) and
+# cutting nothing. Its five boxes, [bucket] shell, meet the grains.
+[[body]]
+name = "frame"
+part = "bucket"
+mass = 450
+center_of_mass = [0.0, 0.0, 0.039029]
+bears = { edge = 0.08 }
+tool_coat = true
+shape = [
+  { box = [0.345, 0.539, 0.04], at = [0.0, 0.0, 0.08], grains = true },
+  { box = [0.0294, 0.465, 0.13], at = [-0.2441, 0.0, -0.09], grains = true },
+  { box = [0.0294, 0.465, 0.13], at = [0.2441, 0.0, -0.09], grains = true },
+  { box = [0.3, 0.34, 0.075], at = [0.0, 0.0, 0.195], grains = true },
+  { box = [0.36, 0.36, 0.045], at = [0.0, 0.0, 0.315], grains = true },
+]
+
+# The rotor, [claw] rotor_boxes at rotor_mass: the ring's lower race, the hub and the rams' ears. It meets no grains, as
+# the game's does not.
+[[body]]
+name = "rotor"
+part = "claw_rotor"
+origin = [0.0, 0.0, 0.36]
+mass = 400
+bears = { edge = 0.08 }
+tool_coat = true
+shape = [
+  { box = [0.35, 0.35, 0.03], at = [0.0, 0.0, 0.39] },
+  { box = [0.434, 0.434, 0.028], at = [0.0, 0.0, 0.448] },
+  { box = [0.336, 0.308, 0.21], at = [0.0, 0.0, 0.686] },
+  { box = [0.105, 0.14, 0.091], at = [0.0, -0.392, 0.567] },
+  { box = [0.105, 0.14, 0.091], at = [0.0, 0.392, 0.567] },
+]
+
+# Jaw a, two pairs of plates, [claw] jaw_a_boxes at jaw_a_mass, gripping at the thumb's tines' friction ([arm]
+# thumb_friction). The grains meet the boxes the game gives them, each whose bounding ball clears every one before it
+# (loadExcavatorSpecOver), 12 of its 42.
+[[body]]
+name = "jaw_a"
+part = "claw_jaw_a"
+origin = [0.0, -0.14, 0.728]
+mass = 350
+bears = { edge = 0.08 }
+grip_friction = 5
+tool_coat = true
+shape = [
+  { box = [0.105, 0.1794, 0.07], at = [0.455, -0.2085, 0.7426], rot_deg = [78.0, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1741, 0.07], at = [0.455, -0.3454, 0.7717], rot_deg = [78.0, 0.0, 0.0] },
+  { box = [0.105, 0.1688, 0.07], at = [0.455, -0.4824, 0.8008], rot_deg = [78.0, 0.0, 0.0] },
+  { box = [0.105, 0.1635, 0.07], at = [0.455, -0.6193, 0.8299], rot_deg = [78.0, 0.0, 0.0] },
+  { box = [0.105, 0.1589, 0.0519], at = [0.455, -0.7378, 0.8585], rot_deg = [74.33, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.155, 0.0519], at = [0.455, -0.8356, 0.8928], rot_deg = [67.0, 0.0, 0.0] },
+  { box = [0.105, 0.1511, 0.0519], at = [0.455, -0.9282, 0.9393], rot_deg = [59.67, 0.0, 0.0] },
+  { box = [0.105, 0.1472, 0.0519], at = [0.455, -1.0141, 0.9972], rot_deg = [52.33, 0.0, 0.0] },
+  { box = [0.105, 0.1432, 0.0519], at = [0.455, -1.0919, 1.0657], rot_deg = [45.0, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1393, 0.0519], at = [0.455, -1.1604, 1.1435], rot_deg = [37.67, 0.0, 0.0] },
+  { box = [0.105, 0.1354, 0.0519], at = [0.455, -1.2183, 1.2294], rot_deg = [30.33, 0.0, 0.0] },
+  { box = [0.105, 0.1315, 0.0519], at = [0.455, -1.2649, 1.3221], rot_deg = [23.0, 0.0, 0.0] },
+  { box = [0.105, 0.1276, 0.0519], at = [0.455, -1.2992, 1.4199], rot_deg = [15.67, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1236, 0.0519], at = [0.455, -1.3207, 1.5212], rot_deg = [8.33, 0.0, 0.0] },
+  { box = [0.105, 0.1197, 0.0519], at = [0.455, -1.3292, 1.6245], rot_deg = [1.0, 0.0, 0.0] },
+  { box = [0.105, 0.1158, 0.0519], at = [0.455, -1.3243, 1.7281], rot_deg = [-6.33, 0.0, 0.0] },
+  { box = [0.105, 0.1112, 0.07], at = [0.455, -1.3064, 1.8486], rot_deg = [-10.0, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1059, 0.07], at = [0.455, -1.2821, 1.9865], rot_deg = [-10.0, 0.0, 0.0] },
+  { box = [0.105, 0.1006, 0.07], at = [0.455, -1.2578, 2.1244], rot_deg = [-10.0, 0.0, 0.0] },
+  { box = [0.105, 0.0588, 0.0952], at = [0.455, -1.2291, 2.2871], rot_deg = [-10.0, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1794, 0.07], at = [-0.455, -0.2085, 0.7426], rot_deg = [78.0, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1741, 0.07], at = [-0.455, -0.3454, 0.7717], rot_deg = [78.0, 0.0, 0.0] },
+  { box = [0.105, 0.1688, 0.07], at = [-0.455, -0.4824, 0.8008], rot_deg = [78.0, 0.0, 0.0] },
+  { box = [0.105, 0.1635, 0.07], at = [-0.455, -0.6193, 0.8299], rot_deg = [78.0, 0.0, 0.0] },
+  { box = [0.105, 0.1589, 0.0519], at = [-0.455, -0.7378, 0.8585], rot_deg = [74.33, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.155, 0.0519], at = [-0.455, -0.8356, 0.8928], rot_deg = [67.0, 0.0, 0.0] },
+  { box = [0.105, 0.1511, 0.0519], at = [-0.455, -0.9282, 0.9393], rot_deg = [59.67, 0.0, 0.0] },
+  { box = [0.105, 0.1472, 0.0519], at = [-0.455, -1.0141, 0.9972], rot_deg = [52.33, 0.0, 0.0] },
+  { box = [0.105, 0.1432, 0.0519], at = [-0.455, -1.0919, 1.0657], rot_deg = [45.0, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1393, 0.0519], at = [-0.455, -1.1604, 1.1435], rot_deg = [37.67, 0.0, 0.0] },
+  { box = [0.105, 0.1354, 0.0519], at = [-0.455, -1.2183, 1.2294], rot_deg = [30.33, 0.0, 0.0] },
+  { box = [0.105, 0.1315, 0.0519], at = [-0.455, -1.2649, 1.3221], rot_deg = [23.0, 0.0, 0.0] },
+  { box = [0.105, 0.1276, 0.0519], at = [-0.455, -1.2992, 1.4199], rot_deg = [15.67, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1236, 0.0519], at = [-0.455, -1.3207, 1.5212], rot_deg = [8.33, 0.0, 0.0] },
+  { box = [0.105, 0.1197, 0.0519], at = [-0.455, -1.3292, 1.6245], rot_deg = [1.0, 0.0, 0.0] },
+  { box = [0.105, 0.1158, 0.0519], at = [-0.455, -1.3243, 1.7281], rot_deg = [-6.33, 0.0, 0.0] },
+  { box = [0.105, 0.1112, 0.07], at = [-0.455, -1.3064, 1.8486], rot_deg = [-10.0, 0.0, 0.0], grains = true },
+  { box = [0.105, 0.1059, 0.07], at = [-0.455, -1.2821, 1.9865], rot_deg = [-10.0, 0.0, 0.0] },
+  { box = [0.105, 0.1006, 0.07], at = [-0.455, -1.2578, 2.1244], rot_deg = [-10.0, 0.0, 0.0] },
+  { box = [0.105, 0.0588, 0.0952], at = [-0.455, -1.2291, 2.2871], rot_deg = [-10.0, 0.0, 0.0], grains = true },
+  { box = [0.574, 0.056, 0.1772], at = [0.0, -1.1102, 0.8682], rot_deg = [52.5, 0.0, 0.0] },
+  { box = [0.574, 0.0455, 0.085], at = [0.0, -1.3568, 1.1932], rot_deg = [28.0, 0.0, 0.0] },
+]
+
+# Jaw b, two tines, [claw] jaw_b_boxes at jaw_b_mass, 14 of its 42 boxes meeting the grains.
+[[body]]
+name = "jaw_b"
+part = "claw_jaw_b"
+origin = [0.0, 0.14, 0.728]
+mass = 250
+bears = { edge = 0.08 }
+grip_friction = 5
+tool_coat = true
+shape = [
+  { box = [0.049, 0.1794, 0.07], at = [0.224, 0.2085, 0.7426], rot_deg = [-78.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1741, 0.07], at = [0.224, 0.3454, 0.7717], rot_deg = [-78.0, 0.0, 0.0] },
+  { box = [0.049, 0.1688, 0.07], at = [0.224, 0.4824, 0.8008], rot_deg = [-78.0, 0.0, 0.0] },
+  { box = [0.049, 0.1635, 0.07], at = [0.224, 0.6193, 0.8299], rot_deg = [-78.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1589, 0.0519], at = [0.224, 0.7378, 0.8585], rot_deg = [-74.33, 0.0, 0.0] },
+  { box = [0.049, 0.155, 0.0519], at = [0.224, 0.8356, 0.8928], rot_deg = [-67.0, 0.0, 0.0] },
+  { box = [0.049, 0.1511, 0.0519], at = [0.224, 0.9282, 0.9393], rot_deg = [-59.67, 0.0, 0.0] },
+  { box = [0.049, 0.1472, 0.0519], at = [0.224, 1.0141, 0.9972], rot_deg = [-52.33, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1432, 0.0519], at = [0.224, 1.0919, 1.0657], rot_deg = [-45.0, 0.0, 0.0] },
+  { box = [0.049, 0.1393, 0.0519], at = [0.224, 1.1604, 1.1435], rot_deg = [-37.67, 0.0, 0.0] },
+  { box = [0.049, 0.1354, 0.0519], at = [0.224, 1.2183, 1.2294], rot_deg = [-30.33, 0.0, 0.0] },
+  { box = [0.049, 0.1315, 0.0519], at = [0.224, 1.2649, 1.3221], rot_deg = [-23.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1276, 0.0519], at = [0.224, 1.2992, 1.4199], rot_deg = [-15.67, 0.0, 0.0] },
+  { box = [0.049, 0.1236, 0.0519], at = [0.224, 1.3207, 1.5212], rot_deg = [-8.33, 0.0, 0.0] },
+  { box = [0.049, 0.1197, 0.0519], at = [0.224, 1.3292, 1.6245], rot_deg = [-1.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1158, 0.0519], at = [0.224, 1.3243, 1.7281], rot_deg = [6.33, 0.0, 0.0] },
+  { box = [0.049, 0.1112, 0.07], at = [0.224, 1.3064, 1.8486], rot_deg = [10.0, 0.0, 0.0] },
+  { box = [0.049, 0.1059, 0.07], at = [0.224, 1.2821, 1.9865], rot_deg = [10.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1006, 0.07], at = [0.224, 1.2578, 2.1244], rot_deg = [10.0, 0.0, 0.0] },
+  { box = [0.049, 0.0588, 0.0952], at = [0.224, 1.2291, 2.2871], rot_deg = [10.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1794, 0.07], at = [-0.224, 0.2085, 0.7426], rot_deg = [-78.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1741, 0.07], at = [-0.224, 0.3454, 0.7717], rot_deg = [-78.0, 0.0, 0.0] },
+  { box = [0.049, 0.1688, 0.07], at = [-0.224, 0.4824, 0.8008], rot_deg = [-78.0, 0.0, 0.0] },
+  { box = [0.049, 0.1635, 0.07], at = [-0.224, 0.6193, 0.8299], rot_deg = [-78.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1589, 0.0519], at = [-0.224, 0.7378, 0.8585], rot_deg = [-74.33, 0.0, 0.0] },
+  { box = [0.049, 0.155, 0.0519], at = [-0.224, 0.8356, 0.8928], rot_deg = [-67.0, 0.0, 0.0] },
+  { box = [0.049, 0.1511, 0.0519], at = [-0.224, 0.9282, 0.9393], rot_deg = [-59.67, 0.0, 0.0] },
+  { box = [0.049, 0.1472, 0.0519], at = [-0.224, 1.0141, 0.9972], rot_deg = [-52.33, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1432, 0.0519], at = [-0.224, 1.0919, 1.0657], rot_deg = [-45.0, 0.0, 0.0] },
+  { box = [0.049, 0.1393, 0.0519], at = [-0.224, 1.1604, 1.1435], rot_deg = [-37.67, 0.0, 0.0] },
+  { box = [0.049, 0.1354, 0.0519], at = [-0.224, 1.2183, 1.2294], rot_deg = [-30.33, 0.0, 0.0] },
+  { box = [0.049, 0.1315, 0.0519], at = [-0.224, 1.2649, 1.3221], rot_deg = [-23.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1276, 0.0519], at = [-0.224, 1.2992, 1.4199], rot_deg = [-15.67, 0.0, 0.0] },
+  { box = [0.049, 0.1236, 0.0519], at = [-0.224, 1.3207, 1.5212], rot_deg = [-8.33, 0.0, 0.0] },
+  { box = [0.049, 0.1197, 0.0519], at = [-0.224, 1.3292, 1.6245], rot_deg = [-1.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1158, 0.0519], at = [-0.224, 1.3243, 1.7281], rot_deg = [6.33, 0.0, 0.0] },
+  { box = [0.049, 0.1112, 0.07], at = [-0.224, 1.3064, 1.8486], rot_deg = [10.0, 0.0, 0.0] },
+  { box = [0.049, 0.1059, 0.07], at = [-0.224, 1.2821, 1.9865], rot_deg = [10.0, 0.0, 0.0], grains = true },
+  { box = [0.049, 0.1006, 0.07], at = [-0.224, 1.2578, 2.1244], rot_deg = [10.0, 0.0, 0.0] },
+  { box = [0.049, 0.0588, 0.0952], at = [-0.224, 1.2291, 2.2871], rot_deg = [10.0, 0.0, 0.0], grains = true },
+  { box = [0.287, 0.056, 0.1772], at = [0.0, 1.1102, 0.8682], rot_deg = [-52.5, 0.0, 0.0] },
+  { box = [0.287, 0.0455, 0.085], at = [0.0, 1.3568, 1.1932], rot_deg = [-28.0, 0.0, 0.0] },
+]
+
+# The S pins, [bucket] pins carried into the frame's body frame, the seat end's first: the planing bucket's, so every
+# coupler's seats take it. Let go it stands on its open teeth, turned a quarter turn about x as [bucket] stand_deg turns
+# the game's.
+[s_pins]
+stand_deg = 90
+pins = [[0.0, 0.339, -0.1682], [0.0, -0.339, -0.1682]]
+
+# The rotor turns for ever about the turning axis at the races' joint ([claw] rotor_at), positive clockwise seen from
+# the coupler, as the game's; the jaws close on their pins ([claw] pivots), jaw a's about the frame's -x and jaw b's
+# about +x, from 0 open to [claw] close_deg closed.
+[[joint]]
+name = "turn"
+kind = "hinge"
+parent = "frame"
+child = "rotor"
+at = [0.0, 0.0, 0.36]
+axis = [0.0, 0.0, 1.0]
+turns = true
+
+[[joint]]
+name = "jaw_a"
+kind = "hinge"
+parent = "rotor"
+child = "jaw_a"
+at = [0.0, -0.14, 0.728]
+axis = [-1.0, 0.0, 0.0]
+min_deg = 0
+max_deg = 63.63
+
+[[joint]]
+name = "jaw_b"
+kind = "hinge"
+parent = "rotor"
+child = "jaw_b"
+at = [0.0, 0.14, 0.728]
+axis = [1.0, 0.0, 0.0]
+min_deg = 0
+max_deg = 63.63
+
+# The rotation's ram, the tiltrotator's: [tiltrotator] rotate_rate, 0.6 rad/s, and rotate_torque, damped on the game's
+# figure, the rotor a disc of 0.4 m and each jaw a mass at its farthest box off the axis (buildClaw).
+[[ram]]
+name = "turn_ram"
+joint = "turn"
+ask = "turn.value"
+rate_deg = 34.3774677
+relief = 23080
+inertia = 1215.0557
+
+# The jaws' rams, the thumb's: [arm] thumb_rate, 0.9 rad/s, each rated at thumb_force times thumb_length, 61 kN at
+# 2.26 m, as the game's one jaw ram rates each jaw's hinge, and damped on the game's one figure, the heavier jaw a rod
+# about its pin out to its farthest box (buildClaw). The game links the two on one stroke that follows their mean
+# angle; here each closes on its own ram.
+[[ram]]
+name = "jaw_a_ram"
+joint = "jaw_a"
+ask = "jaws.value"
+rate_deg = 51.5662016
+force = 61000
+lever = 2.26
+inertia = 446.1283
+
+[[ram]]
+name = "jaw_b_ram"
+joint = "jaw_b"
+ask = "jaws.value"
+rate_deg = 51.5662016
+force = 61000
+lever = 2.26
+inertia = 446.1283
+
+# The catch, the game claw's ([claw] catch_mass, grip_lead, grip_s, bridge_m and squeeze_share): while Jaws closes the
+# jaws, a rock both squeeze is welded to the rotor where it stands, and with both jaws' rams stalled for grip_s what bridges
+# them; held, it weighs `mass` in the solve, until Jaws opens them or the claw is let go.
+[catch]
+on = "rotor"
+jaws = ["jaw_a", "jaw_b"]
+mass = 200
+grip_lead = 0.9
+grip_s = 0.17
+bridge_m = 0.03
+squeeze_share = 0.25
+
+# The controls, on the game's keys: the jaws on the Thumb's, which close and open the game's claw on the plain coupler,
+# and the rotor on the Tiltrotator turn's. They take those keys while the claw is pinned, the game excavator's thumb and
+# tiltrotator's turn and the crawler_excavator item's Thumb standing.
+[[control]]
+name = "jaws"
+label = "Jaws"
+kind = "axis"
+ends = ["open", "close"]
+like = "excavator.thumb"
+
+[[control]]
+name = "turn"
+label = "Turn"
+kind = "axis"
+ends = ["left", "right"]
+like = "excavator.rotator_turn"
+
+# The game's claw model, rock_claw.mesh, drawn in its pin frame: turned a half turn about z and its origin raised to the
+# frame's. The frame draws the adapter (`bucket`), the rotor and the jaws their parts, and the rig the jaw rams between
+# the rotor and each jaw, as the game aims them in code (ExcavatorBucket::clawPoses).
+[model]
+file = "rock_claw.mesh"
+coarse = "rock_claw.coarse"
+rig = "rock_claw_rig.toml"
+rot_deg = [0.0, 0.0, 180.0]
+offset = [0.0, 0.339, 0.0]
+color = [0.88, 0.62, 0.10]                   # [body] color
+trim = [0.33, 0.34, 0.37]                    # [body] trim

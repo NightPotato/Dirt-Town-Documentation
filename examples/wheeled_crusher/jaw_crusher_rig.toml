@@ -1,0 +1,958 @@
+# Staged by tools/mod_stage.py from data/machines/wheeled_crusher_rig.toml with the rows of tests/as/rows/jaw_crusher_rig.toml after it.
+# The wheeled crusher's belt dig runs, written by build.py in the tracked crusher's rig format (../jaw-crusher/build.py):
+# its mid-line a closed loop of [z, y, part] the way it runs, in the belt's frame, the body's turned half round about
+# y (axis_x, axis_z), so the top run runs toward +z; its segments, the rollers it rests on (each z, y, r to the
+# mid-line, kind) and the pulleys it turns.
+
+[loop.main]
+parts = ["body"]
+axis_x = [-1, 0, 0]
+axis_z = [0, 0, -1]
+points = [[-0.42000, 0.99000, 0], [0.25213, 0.99000, 0], [8.00289, 4.44086, 0], [8.04545, 4.45347, 0], [8.08981, 4.45463, 0], [8.13296, 4.44427, 0], [8.17196, 4.42309, 0], [8.20415, 4.39255, 0], [8.22734, 4.35471, 0], [8.23995, 4.31216, 0], [8.24111, 4.26779, 0], [8.23075, 4.22464, 0], [8.20957, 4.18564, 0], [8.17902, 4.15345, 0], [8.14118, 4.13026, 0], [0.32439, 0.65000, 0], [-0.42000, 0.65000, 0], [-0.46400, 0.65579, 0], [-0.50500, 0.67278, 0], [-0.54021, 0.69979, 0], [-0.56722, 0.73500, 0], [-0.58421, 0.77600, 0], [-0.59000, 0.82000, 0], [-0.58421, 0.86400, 0], [-0.56722, 0.90500, 0], [-0.54021, 0.94021, 0], [-0.50500, 0.96722, 0], [-0.46400, 0.98421, 0]]
+length = 19.522428
+segments = 195
+thickness = 0.0200
+width = 0.6500
+
+[[main_segment]]
+node = "belt_000"
+index = 0
+
+[[main_segment]]
+node = "belt_001"
+index = 1
+
+[[main_segment]]
+node = "belt_002"
+index = 2
+
+[[main_segment]]
+node = "belt_003"
+index = 3
+
+[[main_segment]]
+node = "belt_004"
+index = 4
+
+[[main_segment]]
+node = "belt_005"
+index = 5
+
+[[main_segment]]
+node = "belt_006"
+index = 6
+
+[[main_segment]]
+node = "belt_007"
+index = 7
+
+[[main_segment]]
+node = "belt_008"
+index = 8
+
+[[main_segment]]
+node = "belt_009"
+index = 9
+
+[[main_segment]]
+node = "belt_010"
+index = 10
+
+[[main_segment]]
+node = "belt_011"
+index = 11
+
+[[main_segment]]
+node = "belt_012"
+index = 12
+
+[[main_segment]]
+node = "belt_013"
+index = 13
+
+[[main_segment]]
+node = "belt_014"
+index = 14
+
+[[main_segment]]
+node = "belt_015"
+index = 15
+
+[[main_segment]]
+node = "belt_016"
+index = 16
+
+[[main_segment]]
+node = "belt_017"
+index = 17
+
+[[main_segment]]
+node = "belt_018"
+index = 18
+
+[[main_segment]]
+node = "belt_019"
+index = 19
+
+[[main_segment]]
+node = "belt_020"
+index = 20
+
+[[main_segment]]
+node = "belt_021"
+index = 21
+
+[[main_segment]]
+node = "belt_022"
+index = 22
+
+[[main_segment]]
+node = "belt_023"
+index = 23
+
+[[main_segment]]
+node = "belt_024"
+index = 24
+
+[[main_segment]]
+node = "belt_025"
+index = 25
+
+[[main_segment]]
+node = "belt_026"
+index = 26
+
+[[main_segment]]
+node = "belt_027"
+index = 27
+
+[[main_segment]]
+node = "belt_028"
+index = 28
+
+[[main_segment]]
+node = "belt_029"
+index = 29
+
+[[main_segment]]
+node = "belt_030"
+index = 30
+
+[[main_segment]]
+node = "belt_031"
+index = 31
+
+[[main_segment]]
+node = "belt_032"
+index = 32
+
+[[main_segment]]
+node = "belt_033"
+index = 33
+
+[[main_segment]]
+node = "belt_034"
+index = 34
+
+[[main_segment]]
+node = "belt_035"
+index = 35
+
+[[main_segment]]
+node = "belt_036"
+index = 36
+
+[[main_segment]]
+node = "belt_037"
+index = 37
+
+[[main_segment]]
+node = "belt_038"
+index = 38
+
+[[main_segment]]
+node = "belt_039"
+index = 39
+
+[[main_segment]]
+node = "belt_040"
+index = 40
+
+[[main_segment]]
+node = "belt_041"
+index = 41
+
+[[main_segment]]
+node = "belt_042"
+index = 42
+
+[[main_segment]]
+node = "belt_043"
+index = 43
+
+[[main_segment]]
+node = "belt_044"
+index = 44
+
+[[main_segment]]
+node = "belt_045"
+index = 45
+
+[[main_segment]]
+node = "belt_046"
+index = 46
+
+[[main_segment]]
+node = "belt_047"
+index = 47
+
+[[main_segment]]
+node = "belt_048"
+index = 48
+
+[[main_segment]]
+node = "belt_049"
+index = 49
+
+[[main_segment]]
+node = "belt_050"
+index = 50
+
+[[main_segment]]
+node = "belt_051"
+index = 51
+
+[[main_segment]]
+node = "belt_052"
+index = 52
+
+[[main_segment]]
+node = "belt_053"
+index = 53
+
+[[main_segment]]
+node = "belt_054"
+index = 54
+
+[[main_segment]]
+node = "belt_055"
+index = 55
+
+[[main_segment]]
+node = "belt_056"
+index = 56
+
+[[main_segment]]
+node = "belt_057"
+index = 57
+
+[[main_segment]]
+node = "belt_058"
+index = 58
+
+[[main_segment]]
+node = "belt_059"
+index = 59
+
+[[main_segment]]
+node = "belt_060"
+index = 60
+
+[[main_segment]]
+node = "belt_061"
+index = 61
+
+[[main_segment]]
+node = "belt_062"
+index = 62
+
+[[main_segment]]
+node = "belt_063"
+index = 63
+
+[[main_segment]]
+node = "belt_064"
+index = 64
+
+[[main_segment]]
+node = "belt_065"
+index = 65
+
+[[main_segment]]
+node = "belt_066"
+index = 66
+
+[[main_segment]]
+node = "belt_067"
+index = 67
+
+[[main_segment]]
+node = "belt_068"
+index = 68
+
+[[main_segment]]
+node = "belt_069"
+index = 69
+
+[[main_segment]]
+node = "belt_070"
+index = 70
+
+[[main_segment]]
+node = "belt_071"
+index = 71
+
+[[main_segment]]
+node = "belt_072"
+index = 72
+
+[[main_segment]]
+node = "belt_073"
+index = 73
+
+[[main_segment]]
+node = "belt_074"
+index = 74
+
+[[main_segment]]
+node = "belt_075"
+index = 75
+
+[[main_segment]]
+node = "belt_076"
+index = 76
+
+[[main_segment]]
+node = "belt_077"
+index = 77
+
+[[main_segment]]
+node = "belt_078"
+index = 78
+
+[[main_segment]]
+node = "belt_079"
+index = 79
+
+[[main_segment]]
+node = "belt_080"
+index = 80
+
+[[main_segment]]
+node = "belt_081"
+index = 81
+
+[[main_segment]]
+node = "belt_082"
+index = 82
+
+[[main_segment]]
+node = "belt_083"
+index = 83
+
+[[main_segment]]
+node = "belt_084"
+index = 84
+
+[[main_segment]]
+node = "belt_085"
+index = 85
+
+[[main_segment]]
+node = "belt_086"
+index = 86
+
+[[main_segment]]
+node = "belt_087"
+index = 87
+
+[[main_segment]]
+node = "belt_088"
+index = 88
+
+[[main_segment]]
+node = "belt_089"
+index = 89
+
+[[main_segment]]
+node = "belt_090"
+index = 90
+
+[[main_segment]]
+node = "belt_091"
+index = 91
+
+[[main_segment]]
+node = "belt_092"
+index = 92
+
+[[main_segment]]
+node = "belt_093"
+index = 93
+
+[[main_segment]]
+node = "belt_094"
+index = 94
+
+[[main_segment]]
+node = "belt_095"
+index = 95
+
+[[main_segment]]
+node = "belt_096"
+index = 96
+
+[[main_segment]]
+node = "belt_097"
+index = 97
+
+[[main_segment]]
+node = "belt_098"
+index = 98
+
+[[main_segment]]
+node = "belt_099"
+index = 99
+
+[[main_segment]]
+node = "belt_100"
+index = 100
+
+[[main_segment]]
+node = "belt_101"
+index = 101
+
+[[main_segment]]
+node = "belt_102"
+index = 102
+
+[[main_segment]]
+node = "belt_103"
+index = 103
+
+[[main_segment]]
+node = "belt_104"
+index = 104
+
+[[main_segment]]
+node = "belt_105"
+index = 105
+
+[[main_segment]]
+node = "belt_106"
+index = 106
+
+[[main_segment]]
+node = "belt_107"
+index = 107
+
+[[main_segment]]
+node = "belt_108"
+index = 108
+
+[[main_segment]]
+node = "belt_109"
+index = 109
+
+[[main_segment]]
+node = "belt_110"
+index = 110
+
+[[main_segment]]
+node = "belt_111"
+index = 111
+
+[[main_segment]]
+node = "belt_112"
+index = 112
+
+[[main_segment]]
+node = "belt_113"
+index = 113
+
+[[main_segment]]
+node = "belt_114"
+index = 114
+
+[[main_segment]]
+node = "belt_115"
+index = 115
+
+[[main_segment]]
+node = "belt_116"
+index = 116
+
+[[main_segment]]
+node = "belt_117"
+index = 117
+
+[[main_segment]]
+node = "belt_118"
+index = 118
+
+[[main_segment]]
+node = "belt_119"
+index = 119
+
+[[main_segment]]
+node = "belt_120"
+index = 120
+
+[[main_segment]]
+node = "belt_121"
+index = 121
+
+[[main_segment]]
+node = "belt_122"
+index = 122
+
+[[main_segment]]
+node = "belt_123"
+index = 123
+
+[[main_segment]]
+node = "belt_124"
+index = 124
+
+[[main_segment]]
+node = "belt_125"
+index = 125
+
+[[main_segment]]
+node = "belt_126"
+index = 126
+
+[[main_segment]]
+node = "belt_127"
+index = 127
+
+[[main_segment]]
+node = "belt_128"
+index = 128
+
+[[main_segment]]
+node = "belt_129"
+index = 129
+
+[[main_segment]]
+node = "belt_130"
+index = 130
+
+[[main_segment]]
+node = "belt_131"
+index = 131
+
+[[main_segment]]
+node = "belt_132"
+index = 132
+
+[[main_segment]]
+node = "belt_133"
+index = 133
+
+[[main_segment]]
+node = "belt_134"
+index = 134
+
+[[main_segment]]
+node = "belt_135"
+index = 135
+
+[[main_segment]]
+node = "belt_136"
+index = 136
+
+[[main_segment]]
+node = "belt_137"
+index = 137
+
+[[main_segment]]
+node = "belt_138"
+index = 138
+
+[[main_segment]]
+node = "belt_139"
+index = 139
+
+[[main_segment]]
+node = "belt_140"
+index = 140
+
+[[main_segment]]
+node = "belt_141"
+index = 141
+
+[[main_segment]]
+node = "belt_142"
+index = 142
+
+[[main_segment]]
+node = "belt_143"
+index = 143
+
+[[main_segment]]
+node = "belt_144"
+index = 144
+
+[[main_segment]]
+node = "belt_145"
+index = 145
+
+[[main_segment]]
+node = "belt_146"
+index = 146
+
+[[main_segment]]
+node = "belt_147"
+index = 147
+
+[[main_segment]]
+node = "belt_148"
+index = 148
+
+[[main_segment]]
+node = "belt_149"
+index = 149
+
+[[main_segment]]
+node = "belt_150"
+index = 150
+
+[[main_segment]]
+node = "belt_151"
+index = 151
+
+[[main_segment]]
+node = "belt_152"
+index = 152
+
+[[main_segment]]
+node = "belt_153"
+index = 153
+
+[[main_segment]]
+node = "belt_154"
+index = 154
+
+[[main_segment]]
+node = "belt_155"
+index = 155
+
+[[main_segment]]
+node = "belt_156"
+index = 156
+
+[[main_segment]]
+node = "belt_157"
+index = 157
+
+[[main_segment]]
+node = "belt_158"
+index = 158
+
+[[main_segment]]
+node = "belt_159"
+index = 159
+
+[[main_segment]]
+node = "belt_160"
+index = 160
+
+[[main_segment]]
+node = "belt_161"
+index = 161
+
+[[main_segment]]
+node = "belt_162"
+index = 162
+
+[[main_segment]]
+node = "belt_163"
+index = 163
+
+[[main_segment]]
+node = "belt_164"
+index = 164
+
+[[main_segment]]
+node = "belt_165"
+index = 165
+
+[[main_segment]]
+node = "belt_166"
+index = 166
+
+[[main_segment]]
+node = "belt_167"
+index = 167
+
+[[main_segment]]
+node = "belt_168"
+index = 168
+
+[[main_segment]]
+node = "belt_169"
+index = 169
+
+[[main_segment]]
+node = "belt_170"
+index = 170
+
+[[main_segment]]
+node = "belt_171"
+index = 171
+
+[[main_segment]]
+node = "belt_172"
+index = 172
+
+[[main_segment]]
+node = "belt_173"
+index = 173
+
+[[main_segment]]
+node = "belt_174"
+index = 174
+
+[[main_segment]]
+node = "belt_175"
+index = 175
+
+[[main_segment]]
+node = "belt_176"
+index = 176
+
+[[main_segment]]
+node = "belt_177"
+index = 177
+
+[[main_segment]]
+node = "belt_178"
+index = 178
+
+[[main_segment]]
+node = "belt_179"
+index = 179
+
+[[main_segment]]
+node = "belt_180"
+index = 180
+
+[[main_segment]]
+node = "belt_181"
+index = 181
+
+[[main_segment]]
+node = "belt_182"
+index = 182
+
+[[main_segment]]
+node = "belt_183"
+index = 183
+
+[[main_segment]]
+node = "belt_184"
+index = 184
+
+[[main_segment]]
+node = "belt_185"
+index = 185
+
+[[main_segment]]
+node = "belt_186"
+index = 186
+
+[[main_segment]]
+node = "belt_187"
+index = 187
+
+[[main_segment]]
+node = "belt_188"
+index = 188
+
+[[main_segment]]
+node = "belt_189"
+index = 189
+
+[[main_segment]]
+node = "belt_190"
+index = 190
+
+[[main_segment]]
+node = "belt_191"
+index = 191
+
+[[main_segment]]
+node = "belt_192"
+index = 192
+
+[[main_segment]]
+node = "belt_193"
+index = 193
+
+[[main_segment]]
+node = "belt_194"
+index = 194
+
+[[main_support]]
+z = -0.42000
+y = 0.82000
+r = 0.17000
+kind = "plain"
+part = 0
+
+[[main_support]]
+z = -0.17000
+y = 0.92300
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 0.13000
+y = 0.92300
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 0.78377
+y = 1.15336
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 1.69731
+y = 1.56010
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 2.61086
+y = 1.96684
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 3.52441
+y = 2.37357
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 4.43795
+y = 2.78031
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 5.35150
+y = 3.18705
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 6.26504
+y = 3.59378
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 7.17859
+y = 4.00052
+r = 0.06700
+kind = "idler"
+part = 0
+
+[[main_support]]
+z = 0.13000
+y = 0.58800
+r = 0.06200
+kind = "return"
+part = 0
+
+[[main_support]]
+z = 1.51383
+y = 1.11170
+r = 0.06200
+kind = "return"
+part = 0
+
+[[main_support]]
+z = 3.70634
+y = 2.08787
+r = 0.06200
+kind = "return"
+part = 0
+
+[[main_support]]
+z = 5.89885
+y = 3.06404
+r = 0.06200
+kind = "return"
+part = 0
+
+[[main_support]]
+z = 0.23716
+y = 1.06043
+r = 0.05200
+kind = "bend"
+part = 0
+
+[[main_support]]
+z = 0.30943
+y = 0.72043
+r = 0.05200
+kind = "bend"
+part = 0
+
+[[main_support]]
+z = 8.07204
+y = 4.28556
+r = 0.17000
+kind = "drive"
+part = 0
+
+[[main_pulley]]
+node = "tail_pulley"
+radius_m = 0.1700
+
+[[main_pulley]]
+node = "head_pulley"
+radius_m = 0.1700
+
+# The jaw crusher's own rig rows, which tools/mod_stage.py stages after the game's data/machines/wheeled_crusher_rig.toml
+# into mods/wheeled_crusher/jaw_crusher_rig.toml (tests/as/wheeled_crusher.toml's [with_rows]): the four tyres posed at
+# their hubs, each axle's right wheel first, at the hub's own basis (`half_turn = false`) as `Trailer::draws` poses the
+# game crusher's `wheel_f*` and `wheel_r*`. The game's rig file above gives the main belt's loop, `[loop.main]` with its
+# segment, support and pulley rows, which the item's `[[belt]] main` names. The jaw, the flywheels and the rams' middle
+# stages (`stage_*`) stand at their binds. Edit these rows here, never in mods/wheeled_crusher/jaw_crusher_rig.toml, and
+# run tools/mod_stage.py; the file sits in a folder under tests/as so that neither that tool nor tools/test.py --as takes
+# it for an item's descriptor.
+
+[[road_wheel]]
+part = "wheel_fr"
+wheel = 0
+half_turn = false
+
+[[road_wheel]]
+part = "wheel_fl"
+wheel = 1
+half_turn = false
+
+[[road_wheel]]
+part = "wheel_rr"
+wheel = 2
+half_turn = false
+
+[[road_wheel]]
+part = "wheel_rl"
+wheel = 3
+half_turn = false

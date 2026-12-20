@@ -1,0 +1,16 @@
+# The game's wheeled crusher as a mod: one item, its file jaw_crusher.toml, the game's own model and far copy beside it,
+# the game's rig with its own rows after it, its step script and its render script. Its frame, tyres, eye, jack, engine,
+# panel and four legs on outriggers stand and level it; its hopper drains through its mouth into its jaw's intake, its
+# rock jaw takes and breaks rock bodies its shaking boards walk down, and both lay crushed on its main belt
+# (notes/mods/record/2026-12-16-crusher-legs.md, -crusher-pour.md and -crusher-rock.md). Its item id is not the game's
+# kind word, `wheeled_crusher`, which a site's row would then read as the item wherever the mod is loaded.
+
+format = 2
+id = "wheeled_crusher"
+name = "Wheeled crusher"
+author = "Dirt Town"
+version = 1
+
+[[item]]
+id = "jaw_crusher"
+file = "jaw_crusher.toml"
