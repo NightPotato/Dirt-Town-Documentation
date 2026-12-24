@@ -1,5 +1,7 @@
-# The game's tipping trailer as a mod: one item, its file tipping_trailer.toml, the game's own model and far copy beside
-# it, its own rig and its step script.
+# The game's tipping trailer as a mod, and a trailer of the mod's own: two items. The game's tandem tipper, its file
+# tipping_trailer.toml, the game's own model and far copy beside it, its own rig and its step script; and a three-axle
+# tipper, its file three_axle_trailer.toml, drawn as its boxes with no model, its support leg and its cover worked from
+# its carrier's seat, and its step script.
 
 format = 2
 id = "tipping_trailer"
@@ -10,3 +12,7 @@ version = 1
 [[item]]
 id = "tipping_trailer"
 file = "tipping_trailer.toml"
+
+[[item]]
+id = "three_axle_trailer"
+file = "three_axle_trailer.toml"

@@ -402,7 +402,7 @@ axes = [
 # raises them, worked only while the engine runs, and latched by the step script's start on a site's own. Each says at
 # the panel what the game's crusher says there, in its order. The crank, at the jack 0.8 m up as the game's
 # (Towed::legAt), worked with the Trailer jack keys within its panel's 2.0 m across and 2.0 m up or down, the game's
-# crank's reach (World::kJackReach), where it stands nearer than any trailer's crank (World::crankHeld), said as the
+# crank's reach (World::kJackReach), where it stands nearer than any trailer's crank (crankHeld), said as the
 # game's trailers' crank is: by the drawbar while the foot bears off a pin, else by the support leg.
 [[control]]
 name = "switch"

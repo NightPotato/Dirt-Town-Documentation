@@ -1,0 +1,208 @@
+# A tandem-axle tipping semi-trailer of some 6 t empty, written for this guide rather than restated from the game: no
+# model, so every body is drawn as its boxes and the tyres as the game's own wheels. Its frame is one straight pair of
+# rails from the tail to the nose, the eye under them 6.5 m ahead of the tandem's middle at the height of the tractor
+# unit's fifth wheel, which carries about a quarter of the trailer and its load. Its box tips back over its rear hinge
+# on the carrier's rear outlets, a landing leg under the nose is worked from the carrier's seat, and its step script
+# raises the leg once coupled. The eye turns 120 degrees each way on the pin, past a right angle, so the tractor can
+# turn under it.
+#
+# One frame for every position: +x the left, +y up, +z toward the eye, the origin on the ground under the tandem's
+# middle, level and empty.
+
+name = "Tipping semi-trailer"
+
+[scripts]
+step = "semi_trailer.luau"   # the landing leg raised once coupled
+
+# The frame: two rails as one box from the tail, 1.85 m behind the rear axle so a load tipped out heaps clear of the
+# tyres, to 0.6 m past the eye, their underside at the eye's height. Its centre of mass stands 4.2 m behind the eye.
+[[body]]
+name = "frame"
+mass = 3500
+center_of_mass = [0.0, 1.30, 2.30]
+friction = 0.6
+damping = { linear = 0.05, angular = 0.2 }
+roll_mass = 6150                           # the frame's, the box's and the tailgate's, which the tyres roll with the load
+shape = [
+  { box = [0.50, 0.12, 4.80], at = [0.0, 1.31, 2.30] },   # the rails, z -2.50 to 7.10, 1.19 to 1.43 m up
+]
+
+# The box, its origin its tip hinge at the rails' top over their tail: a floor, two sides and a headboard, 7.94 m by
+# 2.42 m inside with 1.1 m sides, some 21 m3 struck, 2.5 m wide outside. Its plates stand on a heap the box tips onto,
+# take no push from the grains and wear the body's colour, as the tipping trailers' do.
+[[body]]
+name = "bed"
+origin = [0.0, 1.43, -2.40]
+mass = 2500
+cut = { sharpness = 0.02, push = false }
+tool_coat = false
+grains = true
+shape = [
+  { box = [1.25, 0.02, 4.00], at = [0.0, 1.45, 1.60] },    # the floor, z -2.40 to 5.60
+  { box = [0.02, 0.55, 3.98], at = [-1.23, 2.02, 1.60] },  # the right side
+  { box = [0.02, 0.55, 3.98], at = [1.23, 2.02, 1.60] },   # the left side
+  { box = [1.25, 0.55, 0.02], at = [0.0, 2.02, 5.58] },    # the headboard
+]
+
+# The tailgate, its origin its hinge at the top of the box's rear end: one plate down to the floor, latched by the
+# container's gate below. Its inertia is the plate's about its middle, m (hy^2 + hz^2) / 3 about x.
+[[body]]
+name = "tailgate"
+origin = [0.0, 2.57, -2.40]
+mass = 150
+inertia = [15.145, 73.225, 88.330]
+cut = { sharpness = 0.02, push = false }
+tool_coat = false
+grains = true
+shape = [
+  { box = [1.21, 0.55, 0.02], at = [0.0, 2.02, -2.40] },
+]
+
+# The landing leg's foot under the rails 1 m behind the eye: a posed part of the frame, which lifts the nose when the
+# leg is lowered into the ground and gives to nothing.
+[[body]]
+name = "foot"
+origin = [0.0, 1.15, 5.50]
+shape = [
+  { box = [0.15, 0.03, 0.15], at = [0.0, 1.15, 5.50] },
+]
+
+# The tip hinge about the frame's -x, positive lifting the front, the box resting on the rails at 0.
+[[joint]]
+name = "tip"
+kind = "hinge"
+parent = "frame"
+child = "bed"
+at = [0.0, 1.43, -2.40]
+axis = [-1.0, 0.0, 0.0]
+min_deg = 0
+max_deg = 50
+
+# The tailgate's hinge about the box's +x, positive swinging its foot back, shut at 0.
+[[joint]]
+name = "gate"
+kind = "hinge"
+parent = "bed"
+child = "tailgate"
+at = [0.0, 2.57, -2.40]
+axis = [1.0, 0.0, 0.0]
+min_deg = 0
+max_deg = 100
+
+# The landing leg, down the frame's -y from its top: the eye's `jack`, so a site, a delivery or a respawn stands the
+# trailer with the leg lowered to the ground, 1.12 m on flat ground. Posed: it goes where its ram puts it.
+[[joint]]
+name = "leg"
+kind = "slider"
+posed = true
+parent = "frame"
+child = "foot"
+at = [0.0, 1.15, 5.50]
+axis = [0.0, -1.0, 0.0]
+min = 0
+max = 1.40
+
+# The leg's control, which the carrier's seat works while the eye is coupled, on the three-axle tipper's keys.
+[[control]]
+name = "leg"
+label = "Landing leg"
+kind = "axis"
+ends = ["raise", "lower"]
+key = "End / Home"
+
+# The leg's ram, fed by the carrier's rear outlets while coupled and its engine runs, asked by its control at the
+# carrier's Hydraulic speed; let go, set down or on a stopped engine it holds where it stands.
+[[ram]]
+name = "leg_ram"
+joint = "leg"
+pump = "outlets"
+ask = "leg.value"
+rate = 0.25
+
+# The tip ram, the outlets ram with no ask: the carrier's rear outlets' spool works it. Rated to lift the box struck
+# full and stalling past some 27 t of load; its spring damped on the box's 2500 kg and its load at the box's middle,
+# 4.00 m ahead of the hinge.
+[[ram]]
+name = "tip_ram"
+joint = "tip"
+pump = "outlets"
+rate_deg = 4
+relief = 1150000
+inertia = 40000
+load = { container = "bed", reach = 4.00 }
+
+# The load record, a plain box: its inside in the item's frame. The tailgate is latched shut while the box stands under
+# 2 degrees of tip and hangs free past that, and the lip pours once it swings 2 degrees open.
+[[container]]
+name = "bed"
+body = "bed"
+tip = "tip"
+box = { half_width = 1.21, floor_y = 1.47, top_y = 2.57, front_z = 5.56, rear_z = -2.38 }
+gate = { joint = "gate", latch_deg = 2, open_deg = 2 }
+
+# The kingpin under the rails' front, at the tractor unit's fifth wheel's height, which is about the hauler's and the
+# large loader's pins' too: `like` the game's wheeled crusher, whose eye stands for those higher pins, so the station
+# fits it where it fits the crusher and the tractor unit takes both. Its yaw reaches 120 degrees each way: the box is
+# 2.5 m wide and the tractor's cab stands 2.65 m ahead of the pin and 2.2 m wide, so at the stop the box's side passes
+# 0.44 m behind the cab's corner on flat ground (trailer_mod, 2026-12-19).
+[tow_eye]
+like = "wheeled_crusher"
+jack = "leg"
+eye = [0.0, 1.18, 6.50]
+reach = 0.4
+reach_y = 0.5
+draw_rate = 0.5
+yaw_max_deg = 120
+pitch_max_deg = 20
+roll_max_deg = 15
+
+# Four tyres, none driven, all braked by the carrier's brake while coupled and whole set down.
+[wheels]
+brake_torque = 6000
+radius = 0.50
+width = 0.40
+rim_radius = 0.25
+mass = 80
+tyre_freq = 2.0
+tyre_damping = 0.5
+friction = 1.0
+wear = 3
+tyre_pressure = 300
+shear_gain = 5
+color = [0.10, 0.10, 0.11]
+rolling_resistance = 0.03
+compact_depth = 0.6
+
+# Two plain axles 1.30 m apart about the frame's origin, so the mean z of the four wheels is 0, each hub the tyres'
+# radius up.
+[[axle]]
+name = "front_axle"
+body = "frame"
+z = 0.65
+y = 0.50
+track = 2.0
+mount = "tyre"
+
+[[axle]]
+name = "rear_axle"
+body = "frame"
+z = -0.65
+y = 0.50
+track = 2.0
+mount = "tyre"
+
+# The eyes a chain or a line hooks on: the rails' front and a pair on their tail.
+[[recovery]]
+body = "frame"
+side = "front"
+at = [0.0, 1.31, 7.12]
+
+[[recovery]]
+body = "frame"
+side = "rear"
+at = [0.5, 1.31, -2.52]
+
+[[recovery]]
+body = "frame"
+side = "rear"
+at = [-0.5, 1.31, -2.52]

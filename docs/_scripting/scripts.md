@@ -71,7 +71,7 @@ A script reaches a unit through a handle, made once by name, usually at the file
 | `machine.worked(name)` | anywhere | True in the script's one call after the `[[panel]]` control `name` was worked on this game: where the machine runs, when a player's Use or lever there took, its own or asked by another player; on the asking player's game, at once when it asked. The step and the render script each see a work once, though they run at different points of the tick, and several works between two calls read as one. An error on a control no panel works. |
 | `machine.release(name)` | step | Lets a toggle control's latch go, as the game's dozer drops its Float on a raise of the blade. This tick still reads it latched; from the next it reads 0, and a `[[panel]]`'s toggle, which the machine holds, is off from the end of this step. An error on a control that is no toggle. |
 | `machine.latch(name)` | step, and the step script's `start(how)` | Latches a `[[panel]]` toggle on, as a player's Use there would, whatever its `needs` says, which gates players alone, and without counting toward `machine.worked`: the wheeled crusher's Legs latched at a site's start. This tick still reads it off; from the next it reads 1. An error on a control that is no toggle, and on a seat's toggle, which the game holds off its driver's key: a script may let one go but not set it. |
-| `machine.toast(text)` | step | Shows the driver one line, an attachment's its carrier's driver: at most 64 bytes, cut past that, and one a second, a sooner one dropped. Empty text or a control character is an error. Also written to the log. |
+| `machine.toast(text)` | step | Shows the driver one line, an attachment's or a coupled trailer's its carrier's driver: at most 64 bytes, cut past that, and one a second, a sooner one dropped. Empty text or a control character is an error. Also written to the log. |
 | `machine.running()` | anywhere | Whether the engine runs. |
 | `machine.engine()` | anywhere | `"off"`, `"cranking"` or `"running"`. |
 | `machine.rpm()` | anywhere | The engine's revs, 0 with none. |
@@ -80,7 +80,7 @@ A script reaches a unit through a handle, made once by name, usually at the file
 | `machine.load()` | anywhere | 0 to 1: how hard the engine works, the larger of `pump_load` and `drive_load`. |
 | `machine.pump_load()` | anywhere | 0 to 1: what the rams draw on the pump. Levers at rest draw nothing, however hard the machine drives. |
 | `machine.drive_load()` | anywhere | 0 to 1: what the drive asks of the engine. |
-| `machine.throttle()` | anywhere | -1 to 1: the drive's `pedal`, the track lever pushed furthest this tick, times the range's share. |
+| `machine.throttle()` | anywhere | -1 to 1: the drive's `pedal`, the track lever pushed furthest this tick, times the range's share, or on a drivetrain the throttle asked of the `[[motor]]` asked the most. |
 | `machine.braking()` | anywhere | Whether the brake is on, as the brake lights show it. |
 | `machine.brake_share()` | step | 0 to 1: how much of the brake is on. |
 | `machine.speed()` | anywhere | m/s the first body moves at, any way. |
@@ -91,6 +91,8 @@ A script reaches a unit through a handle, made once by name, usually at the file
 | `machine.cut_force()` | anywhere | Newtons the ground pushes back on its cutting bodies and on what its `[bracket]` or its `[coupler]` pins with, as the World booked them last tick. |
 | `machine.towing()` | anywhere | Whether its hitch has a trailer coupled. |
 | `machine.coupled()` | anywhere | Whether a pin holds its own `[tow_eye]`: it is coupled to a carrier. |
+| `machine.pin_load()` | anywhere | kg the eye of the trailer on its hitch leaves on the pin, what the trailer's tyres do not carry, with its load; 0 with nothing coupled. A watching game weighs the load it has, which reads low while another player's grains are still loose in the bed. |
+| `machine.rate(kg, at)` | step | Rates the springs of its two axle lines as if `kg` more, 0 to 100000, stood at the point `at` of its first body's frame (+x its left, +y up, +z forward), within 20 m of its origin on each axis, as well as its own bodies: a fifth wheel's trailer nose, a load the rows do not weigh. Kept until set again; `rate(0, at)` is the build's rating, which the machine is back on when the script starts and once it stops. Calling it again with the same figures does nothing. An error on a machine with tracks, one with no `[[axle]]` and a towed one, whose tyres are rated on what its eye leaves them. Not saved and not sent: the script rates it again as it runs, after a load, on the game that takes the machine over, and nowhere else. |
 | `machine.chains()` | step | Each tow chain or winch line end hooked on it, as a list of tables: `point`, its `[[recovery]]` number from 1, `pull`, newtons at that end, and `toward`, the unit vector the chain leaves it along. Only chains this game solves. |
 | `machine.chain_pull([n])` | step | Newtons the chains hooked on recovery point `n`, from 1, pull it with, or with no `n` the most on any of them; 0 with none hooked. An error on a number that names no point. |
 | `machine.contacts()` | step | Every contact point the physics solved on any of its bodies last tick, as a list of tables, strongest first, and how many there were: at most 256 are listed, so a second value larger than the list's length says some were left out. The fields are below. |
@@ -131,6 +133,7 @@ A joint is named by its row's name, or a gimbal's ram axis by `<joint>.<axis>`. 
 | Call | Where | Returns |
 |---|---|---|
 | `machine.value(name)` | anywhere | The `[[value]]` row's handle, `Value`. |
+| `machine.signal(name)` | step | The number the signal `name`, `"<unit>.<output>"`, stands at as the rows left it, such as a wheel's `"front_left.load"`: one a later row writes this tick reads last tick's (see "Signals and their order"). An error on a name that is no signal. |
 | `Value:set(x)` | step, start | Sets the value to `x`, a number clamped to -1000 to 1000, from this step on, kept until set again; a number that is not finite is refused. 0 when the machine is built or stood again and once the step script stops; a load and a take-over keep it. Set in the step script's `start(how)`, it stands before anything reads the machine, a prompt included. |
 | `Value:get()` | anywhere | The value as it stands: on the game simulating the machine, what the step script last set, read in the step after the set; on another player's game, its owner's. |
 
@@ -228,7 +231,7 @@ The contacts are kept for a machine only once its script has called `machine.con
 
 `machine.impacts()` lists what happened to the machine since the same script's last call, one table an event, each heard once: landings, then crashes, then bangs, then splashes, each oldest first, empty for none. Every event has `kind` and `speed`, m/s. `"landing"`: its first body came down on the ground, the downward speed it lost in a tenth of a second. `"crash"`: the whole speed its first body lost in a tenth of a second, into the ground or a wall; `corner` the most any corner of its first body lost that tick, which a topple onto its side shows where its middle stops little; `material` the ground's top material under the first body and `water` the metres of water standing there. `"bang"`: another machine's body met one of its, their closing speed; `body` its own body's name, `machine` the other's kind or item, and `other_body` that body's name where it is a mod's. `"splash"`: one of its bodies fell into water, its downward speed; `body`, `mass` the kg falling in and `deep` the water's depth there. These are what every game knows of the machine, so a watching game's render script reads them too. The first call in each script hears nothing and starts the count; a recording playing hears none.
 
-**What a watching game reads.** A watching game runs no physics of its own for the machine, so contacts and chains are `step`'s alone. Every "anywhere" reading but `is_copy`, `stream_held`, `time`, `wet`, `impacts`, `stick` and a body's `water` and `ground`, which each game reads off its own world and player, is the same on each game, but some come over the network rounded, such as `drive_load` to a 255th and `cut_force` to 100 N. Write a render script that does not depend on more than that.
+**What a watching game reads.** A watching game runs no physics of its own for the machine, so contacts and chains are `step`'s alone. Every "anywhere" reading but `is_copy`, `stream_held`, `time`, `wet`, `impacts`, `stick`, `pin_load` and a body's `water` and `ground`, which each game reads off its own world and player, is the same on each game, but some come over the network rounded, such as `drive_load` to a 255th and `cut_force` to 100 N. Write a render script that does not depend on more than that.
 
 A name that names nothing, or an argument of the wrong type, is an error. A write past its range is clamped and one that is not a finite number is ignored; each is told once in the log.
 
@@ -242,7 +245,7 @@ Each call into a script has a budget, counted at every loop and function call an
 
 A script that errors where it does not catch the error, runs past its budget or its time, or reaches its memory is stopped for good on that game, with one line in the log: `mod <id>: script <file> stopped, the machine goes on without it: <reason>`, the reason naming the file and line where it can. A script that catches the budget's error cannot carry on. Each script stops alone, and the machine goes on as its rows make it:
 
-- A stopped step script asks nothing more: each ram takes its row's `ask`, so the machine still drives and works by hand; its set axes keep their last values; the grade hold has no servo; its belts stop, its intakes, jaw and shakers stop running, its shapes carry nothing, and its `[[value]]`s read 0.
+- A stopped step script asks nothing more: each ram takes its row's `ask`, so the machine still drives and works by hand; its set axes keep their last values; the grade hold has no servo; its belts stop, its intakes, jaw and shakers stop running, its shapes carry nothing, its `[[value]]`s read 0, and its axle lines' springs are rated as the machine was built.
 - A stopped render script sets nothing more: the engine voice hears its engine's own load, and the klonk and the loop voices are silent.
 - A stopped cab script turns no parts.
 

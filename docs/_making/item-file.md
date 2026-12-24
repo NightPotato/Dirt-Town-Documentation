@@ -13,7 +13,7 @@ The file's top level holds one plain key, `name`, text of 1 to 64 bytes, require
 | `[scripts]` | one | "Scripts" |
 | `[tune]` | one, 64 entries | "Scripts" |
 | `[[body]]` | 33 | "Bodies" |
-| `[[joint]]` | 32 state slots: a joint axis each, two an articulation, two a `[[bogie]]`, one an oscillating `[[axle]]`, one a `[[road_drive]]` and one a `[[value]]` | "Joints" |
+| `[[joint]]` | 32 state slots: a joint axis each, two an articulation, two a `[[bogie]]`, one an oscillating `[[axle]]`, one a `[[road_drive]]`, one a `[[value]]` and one a moving `[[frame]]` | "Joints" |
 | `[[plane]]` | 4 | "Planes" |
 | `[[seat]]` | 1 | "The seat" |
 | `[[passenger_seat]]` | 32, on a machine with a `[[seat]]` | "Passenger seats" |
@@ -31,6 +31,10 @@ The file's top level holds one plain key, `name`, text of 1 to 64 bytes, require
 | `[[hydrostatic_drive]]` | 1 | "The hydrostatic drive" |
 | `[[wheel_drive]]` | 1, not with a `[[hydrostatic_drive]]` | "The wheel drive" |
 | `[[road_drive]]` | 1, not with a `[[hydrostatic_drive]]` or a `[[wheel_drive]]` | "The road drive" |
+| `[[wheel]]` | 32, not with the rows above from `[[track_pair]]` on, nor `[tow_eye]` (see "Two kinds of running gear") | "Wheels `[[wheel]]`" |
+| `[[frame]]` | one state slot a moving frame, of the 32 `[[joint]]` counts; only with `[[wheel]]` | "Frames" |
+| `[[track]]` | 16, only with `[[wheel]]` | "Tracks `[[track]]`" |
+| `[[motor]]`, `[[gear]]`, `[[diff]]`, `[[clutch]]`, `[[brake]]` | 64 each, only with `[[wheel]]` | "The drivetrain" |
 | `[[grade_hold]]` | 1 | "The grade hold" |
 | `[[hitch]]` | 1 | "The hitch" |
 | `[tow_eye]` | one table, on the root; never beside `[[seat]]` or `[[track_pair]]` | "The tow eye" |

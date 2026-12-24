@@ -1,0 +1,17 @@
+# A tractor unit and a tipping semi-trailer, two items of the mod's own drawn as their boxes with no model: the tractor,
+# its file semi_tractor.toml, whose pin hitch is a fifth wheel that its step script rates the springs for, and the
+# semi-trailer, its file semi_trailer.toml, whose eye turns past a right angle on that pin, with its step script.
+
+format = 2
+id = "semi_trailer"
+name = "Semi-trailer"
+author = "Dirt Town"
+version = 1
+
+[[item]]
+id = "semi_tractor"
+file = "semi_tractor.toml"
+
+[[item]]
+id = "semi_trailer"
+file = "semi_trailer.toml"

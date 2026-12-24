@@ -106,7 +106,7 @@ shape = [
 
 ## Joints `[[joint]]`
 
-A joint lets its `child` body move against its `parent`. Write each joint after the joint its parent hangs from: a parent is the first body or the child of a joint written earlier. Every body but the first is the child of exactly one joint. A machine has at most 32 state slots, the positions its saves and other players' games carry: each hinge and slider counts one, each ram axis of a gimbal one, each articulation two, each `[[bogie]]` two, an oscillating `[[axle]]` one, a `[[road_drive]]` one and each `[[value]]` one.
+A joint lets its `child` body move against its `parent`. Write each joint after the joint its parent hangs from: a parent is the first body or the child of a joint written earlier. Every body but the first is the child of exactly one joint. A machine has at most 32 state slots, the positions its saves and other players' games carry: each hinge and slider counts one, each ram axis of a gimbal one, each articulation two, each `[[bogie]]` two, an oscillating `[[axle]]` one, a `[[road_drive]]` one, each `[[value]]` one and each moving `[[frame]]` one.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|

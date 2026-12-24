@@ -1,0 +1,337 @@
+# An articulated carrier of some 9 t on four track pods, written for this guide rather than restated from the game: no
+# model, so its two halves are drawn as their boxes. The front half, with the cab and the engine, and the rear half are
+# joined by an articulation that rolls free and is steered about its upright by the Steer control, as the hauler's hitch
+# is. Each half carries a pod each side, each pod a free `[[frame]]` pitching about its pin as the ground under it asks,
+# carrying a `[[track]]` of a raised sprocket, three road wheels on struts and a raised idler; a track on a moving frame
+# has no belt hull, so its stations step onto what they meet. One `[[motor]]` drives a box that shifts itself, its shaft
+# feeding a front and a rear `[[diff]]`, each locked by its own toggle, and one service `[[brake]]` holds all four tracks.
+#
+# One frame for every position: +x the machine's left, +y up, +z forward, its origin at the articulation's pin, which
+# stands about 0.9 m over flat ground.
+
+name = "Quad-track"
+
+[[body]]
+name = "front"
+mass = 5000
+center_of_mass = [0.0, 0.0, 1.6]
+damping = { linear = 0.05, angular = 0.2 }
+hull = true
+grains = true
+shape = [
+  { box = [0.85, 0.35, 1.25], at = [0.0, 0.05, 1.6] },   # the hull, z 0.35 to 2.85, its belly 0.5 m over the ground
+  { box = [0.80, 0.50, 0.70], at = [0.0, 0.90, 1.9] },   # the cab over its front
+]
+
+[[body]]
+name = "rear"
+origin = [0.0, 0.0, -1.6]
+mass = 4000
+center_of_mass = [0.0, 0.0, -1.6]
+damping = { linear = 0.05, angular = 0.2 }
+hull = true
+grains = true
+shape = [
+  { box = [0.85, 0.35, 1.25], at = [0.0, 0.05, -1.6] },  # the hull, z -2.85 to -0.35
+  { box = [0.85, 0.30, 1.00], at = [0.0, 0.70, -1.7] },  # the load box over it
+]
+
+# The articulation: free in roll to its stop, the halves each standing on their own two pods, and steered about the
+# vertical, the Steer control's plus turning the front half left.
+[[joint]]
+name = "hitch"
+kind = "articulation"
+parent = "front"
+child = "rear"
+at = [0.0, 0.0, 0.0]
+axes = [
+  { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -12, max_deg = 12 },
+  { name = "steer", axis = [0.0, 1.0, 0.0], min_deg = -38, max_deg = 38, hz = 4.0, damping = 1.0 },
+]
+
+[[steer]]
+name = "steering"
+joint = "hitch.steer"
+engine = "engine"
+ask = "steer.value"
+torque = 200000
+rate_deg = 30
+
+# The pods: a frame each side of each half, pitching free about its pin over its middle road wheel.
+[[frame]]
+name = "front_left_pod"
+parent = "front"
+at = [1.25, -0.25, 1.6]
+turn = { axis = [1, 0, 0], min_deg = -20, max_deg = 20 }
+free = { rate = 1, friction = 0.03 }
+
+[[frame]]
+name = "front_right_pod"
+like = "front_left_pod"
+at = [-1.25, -0.25, 1.6]
+
+[[frame]]
+name = "rear_left_pod"
+like = "front_left_pod"
+parent = "rear"
+at = [1.25, -0.25, -1.6]
+
+[[frame]]
+name = "rear_right_pod"
+like = "rear_left_pod"
+at = [-1.25, -0.25, -1.6]
+
+# The front left pod's path from front to back: the raised sprocket, three road wheels on struts, each on a 0.5 m shoe,
+# their share of the belt on the ground, and the raised idler; the other pods' are its rows moved.
+[[wheel]]
+name = "front_left_sprocket"
+on = "front_left_pod"
+at = [1.25, -0.20, 2.55]
+strut = { travel = [0.05, 0.25], freq = 2.0, damping = 0.5 }
+radius = 0.30
+width = 0.50
+mass = 60
+
+[[wheel]]
+name = "front_left_road_a"
+on = "front_left_pod"
+at = [1.25, -0.40, 2.10]
+strut = { travel = [0.05, 0.25], freq = 2.0, damping = 0.5 }
+radius = 0.25
+width = 0.50
+mass = 50
+flat_length = 0.5
+
+[[wheel]]
+name = "front_left_road_b"
+like = "front_left_road_a"
+at = [1.25, -0.40, 1.60]
+
+[[wheel]]
+name = "front_left_road_c"
+like = "front_left_road_a"
+at = [1.25, -0.40, 1.10]
+
+[[wheel]]
+name = "front_left_idler"
+like = "front_left_sprocket"
+at = [1.25, -0.20, 0.65]
+radius = 0.25
+mass = 50
+
+[[wheel]]
+name = "front_right_sprocket"
+like = "front_left_sprocket"
+on = "front_right_pod"
+at = [-1.25, -0.20, 2.55]
+
+[[wheel]]
+name = "front_right_road_a"
+like = "front_left_road_a"
+on = "front_right_pod"
+at = [-1.25, -0.40, 2.10]
+
+[[wheel]]
+name = "front_right_road_b"
+like = "front_right_road_a"
+at = [-1.25, -0.40, 1.60]
+
+[[wheel]]
+name = "front_right_road_c"
+like = "front_right_road_a"
+at = [-1.25, -0.40, 1.10]
+
+[[wheel]]
+name = "front_right_idler"
+like = "front_left_idler"
+on = "front_right_pod"
+at = [-1.25, -0.20, 0.65]
+
+[[wheel]]
+name = "rear_left_sprocket"
+like = "front_left_sprocket"
+on = "rear_left_pod"
+at = [1.25, -0.20, -0.65]
+
+[[wheel]]
+name = "rear_left_road_a"
+like = "front_left_road_a"
+on = "rear_left_pod"
+at = [1.25, -0.40, -1.10]
+
+[[wheel]]
+name = "rear_left_road_b"
+like = "rear_left_road_a"
+at = [1.25, -0.40, -1.60]
+
+[[wheel]]
+name = "rear_left_road_c"
+like = "rear_left_road_a"
+at = [1.25, -0.40, -2.10]
+
+[[wheel]]
+name = "rear_left_idler"
+like = "front_left_idler"
+on = "rear_left_pod"
+at = [1.25, -0.20, -2.55]
+
+[[wheel]]
+name = "rear_right_sprocket"
+like = "front_left_sprocket"
+on = "rear_right_pod"
+at = [-1.25, -0.20, -0.65]
+
+[[wheel]]
+name = "rear_right_road_a"
+like = "front_left_road_a"
+on = "rear_right_pod"
+at = [-1.25, -0.40, -1.10]
+
+[[wheel]]
+name = "rear_right_road_b"
+like = "rear_right_road_a"
+at = [-1.25, -0.40, -1.60]
+
+[[wheel]]
+name = "rear_right_road_c"
+like = "rear_right_road_a"
+at = [-1.25, -0.40, -2.10]
+
+[[wheel]]
+name = "rear_right_idler"
+like = "front_left_idler"
+on = "rear_right_pod"
+at = [-1.25, -0.20, -2.55]
+
+[[track]]
+name = "front_left_track"
+path = ["front_left_sprocket", "front_left_road_a", "front_left_road_b", "front_left_road_c", "front_left_idler"]
+inertia = 12
+lateral_friction = 1.0
+
+[[track]]
+name = "front_right_track"
+like = "front_left_track"
+path = ["front_right_sprocket", "front_right_road_a", "front_right_road_b", "front_right_road_c", "front_right_idler"]
+
+[[track]]
+name = "rear_left_track"
+like = "front_left_track"
+path = ["rear_left_sprocket", "rear_left_road_a", "rear_left_road_b", "rear_left_road_c", "rear_left_idler"]
+
+[[track]]
+name = "rear_right_track"
+like = "front_left_track"
+path = ["rear_right_sprocket", "rear_right_road_a", "rear_right_road_b", "rear_right_road_c", "rear_right_idler"]
+
+[[seat]]
+name = "cab"
+body = "front"
+eye = [0.40, 1.20, 2.10]
+fov_deg = 80
+chase_focus = { body = "front", at = [0.0, 0.8, 0.0] }
+chase_set = "drive"
+chase_speed_full = 12
+chase_distance_scale = 1.4
+
+[[control]]
+name = "throttle"
+label = "Drive"
+kind = "axis"
+ends = ["reverse", "forward"]
+key = "W / S"
+pad = "RT / LT"
+stick = ["-left y", "pedals x / pedals y"]
+
+[[control]]
+name = "steer"
+label = "Steer"
+kind = "axis"
+ends = ["right", "left"]
+key = "A / D"
+pad = "-LS x"
+stick = ["-left x", "-wheel x"]
+
+[[control]]
+name = "brake"
+label = "Brake"
+kind = "hold"
+key = "Space"
+pad = "d-pad left"
+stick = "left button 2"
+
+[[control]]
+name = "front_lock"
+label = "Front lock"
+kind = "toggle"
+key = "F"
+pad = "d-pad up"
+
+[[control]]
+name = "rear_lock"
+label = "Rear lock"
+kind = "toggle"
+key = "L"
+pad = "d-pad down"
+
+[[engine]]
+name = "engine"
+seat = "cab"
+start_s = 1.2
+idle_rpm = 750
+rated_rpm = 2600
+
+# The drivetrain. 1000 N m through a box of four that shifts itself and two differentials of 6.2 on the tracks' 0.25 m
+# shoes: some 50 kN of push in first, and 11.0 m/s at the rated revs in top. Negative throttle drives backward through the
+# same ratios.
+[[motor]]
+name = "diesel"
+engine = "engine"
+out = "crank"
+throttle = "throttle.value"
+torque = 1000
+torque_curve = [0.8, 1.0, 0.85]
+torque_peak_at = 0.55
+inertia = 0.35
+
+[[gear]]
+name = "box"
+in = "crank"
+out = "prop"
+ratios = [4.0, 2.4, 1.5, 1.0]
+
+[[diff]]
+name = "front_axle"
+in = "prop"
+out = ["front_left_track", "front_right_track"]
+ratio = 6.2
+lock = "front_lock.value"
+
+[[diff]]
+name = "rear_axle"
+like = "front_axle"
+out = ["rear_left_track", "rear_right_track"]
+lock = "rear_lock.value"
+
+[[brake]]
+name = "service"
+on = ["front_left_track", "front_right_track", "rear_left_track", "rear_right_track"]
+torque = 4000
+ask = "brake.value"
+unseated = 1
+
+[[recovery]]
+body = "front"
+side = "front"
+at = [0.0, -0.10, 2.87]
+
+[[recovery]]
+body = "rear"
+side = "rear"
+at = [0.0, -0.10, -2.87]
+
+[[engine_voice]]
+name = "engine_voice"
+engine = "engine"
+gain = 0.3
+cylinders = 6

@@ -245,7 +245,7 @@ radius = 0.9229                              # [wheels] radius
 width = 0.66                                 # [wheels] width
 tyre_freq = 2.5                              # [wheels] tyre_freq
 tyre_damping = 0.6                           # [wheels] tyre_damping
-ride_damping = 0.6                           # [wheels] ride_damping
+ride_damping = 0.3                           # [wheels] ride_damping
 rim_radius = 0.3175                          # [wheels] rim_radius
 friction = 1.0                               # [wheels] friction
 wear = 4                                     # [wheels] wear
@@ -377,7 +377,7 @@ key = "E / Q"
 pad = "d-pad up / d-pad down"
 stick = "right button 1 / left button 1"
 
-# Float, the game's Float row's cells (data/bindings.toml's `machines.float`): latched, read by the step script, which
+# Float, the game's Float row's cells (data/bindings.toml's `loader.float`): latched, read by the step script, which
 # floats the lift; it reads 0 while nothing that floats is pinned, as the game's loader floats the plow alone.
 [[control]]
 name = "float"

@@ -1,0 +1,190 @@
+# A cab-over tractor unit of some 7 t, written for this guide rather than restated from the game: no model, so its body
+# is drawn as its boxes and its tyres as the game's own wheels. Its seat, engine, controls and road drive are the
+# flatbed truck example's rows, the drive's torque and gears sized for a laden semi-trailer of some 21 t behind it. Its
+# pin hitch is a fifth wheel: a pin just ahead of the rear axle, and its step script rates the springs of both axle lines
+# again with the load the coupled semi-trailer's eye leaves on it, so the rear stands at its own height laden.
+#
+# One frame for every position: +x the machine's left, +y up, +z forward, its origin at the frame box's centre, which
+# stands 0.84 m over flat ground.
+
+name = "Tractor unit"
+
+[scripts]
+step = "semi_tractor.luau"   # the axle lines rated with the load the fifth wheel carries
+
+# One body: the frame, the engine under the cab, the cab, and the fifth wheel's plate on the frame's tail. The trailer
+# it tows never meets it (only the pin's body is kept from colliding with a coupled trailer, and this is the pin's), so
+# the cab stands 2.65 m ahead of the pin, clear of the semi-trailer's nose and sides up to its yaw stop. Its centre of
+# mass stands ahead of the wheelbase's middle, under the engine, so the front axle carries some 57%.
+[[body]]
+name = "chassis"
+mass = 7000
+center_of_mass = [0.0, 0.10, 0.55]
+damping = { linear = 0.05, angular = 0.2 }
+hull = true
+grains = true
+shape = [
+  { box = [0.50, 0.12, 2.75], at = [0.0, 0.0, 0.25] },     # the frame, z -2.50 to 3.00
+  { box = [0.45, 0.09, 0.80], at = [0.0, 0.21, 2.20] },    # the engine under the cab
+  { box = [1.10, 0.75, 0.80], at = [0.0, 1.05, 2.20] },    # the cab, z 1.40 to 3.00, its floor over the front tyres
+  { box = [0.50, 0.115, 0.50], at = [0.0, 0.235, -1.25] }, # the fifth wheel's plate, its top the pin's height
+]
+
+[wheels]
+radius = 0.48
+width = 0.32
+mass = 90
+suspension_min = 0.05
+suspension_max = 0.25
+suspension_freq = 1.5
+suspension_damping = 0.4
+ride_damping = 0.3
+tyre_freq = 3.3
+friction = 1.0
+longitudinal_friction = 0.6
+lateral_friction = 0.6
+slide_shear = 1.0
+wear = 2
+tyre_pressure = 400
+shear_gain = 5
+color = [0.12, 0.12, 0.13]
+rolling_resistance = 0.025
+compact_depth = 0.6
+
+# Two axle lines 3.60 m apart, the front steered, each a pair on struts under the frame.
+[[axle]]
+name = "front_axle"
+body = "chassis"
+z = 2.10
+y = -0.22
+track = 2.0
+mount = "strut"
+
+[[axle]]
+name = "rear_axle"
+body = "chassis"
+z = -1.50
+y = -0.22
+track = 2.0
+mount = "strut"
+
+[[seat]]
+name = "cab"
+body = "chassis"
+eye = [0.50, 1.45, 2.40]
+fov_deg = 80
+chase_focus = { body = "chassis", at = [0.0, 0.8, -1.0] }
+chase_set = "drive"
+chase_speed_full = 20
+chase_distance_scale = 1.6
+
+# The flatbed truck's controls: Drive, Steer, Brake / handbrake, the Rear hydraulics a coupled tipper's bed works off,
+# and Hitch.
+[[control]]
+name = "throttle"
+label = "Drive"
+kind = "axis"
+ends = ["reverse", "forward"]
+key = "W / S"
+pad = "RT / LT"
+stick = ["-left y", "pedals x / pedals y"]
+
+[[control]]
+name = "steer"
+label = "Steer"
+kind = "axis"
+ends = ["right", "left"]
+key = "A / D"
+pad = "-LS x"
+stick = ["-left x", "-wheel x"]
+
+[[control]]
+name = "handbrake"
+label = "Brake / handbrake"
+kind = "hold"
+key = "Space"
+pad = "d-pad left"
+stick = "left button 2"
+
+[[control]]
+name = "outlet"
+label = "Rear hydraulics"
+kind = "axis"
+ends = ["lower", "raise"]
+key = "O / I"
+
+[[control]]
+name = "attach"
+label = "Hitch"
+kind = "press"
+key = "T"
+pad = "B"
+
+[[engine]]
+name = "engine"
+seat = "cab"
+start_s = 1.2
+idle_rpm = 600
+rated_rpm = 2100
+
+# The flatbed truck's road drive with a diesel's torque and four gears: first pushes some 72 kN at the tyres, past
+# what the laden pair's 28 t needs on a 15% grade, and the top gear reaches 20 m/s at the rated revs.
+[[road_drive]]
+name = "drive"
+engine = "engine"
+axles = ["front_axle", "rear_axle"]
+throttle = "throttle.value"
+park = "handbrake.value"
+steer = "steer.value"
+engine_torque = 1800
+gear_ratios = [4.8, 2.9, 1.8, 1.2]
+reverse_ratios = [-4.8]
+differential_ratio = 4.0
+four_wheel_drive = true
+limited_slip = 1.4
+steer_max_deg = 35
+steer_rate = 1.5
+brake_torque = 8000
+max_speed = 20
+torque_curve = [0.8, 1.0, 0.8]
+torque_peak_at = 0.5
+shift_up_frac = 0.9
+shift_down_idle = 1.5
+engine_inertia = 2.0
+
+# The fifth wheel: the pin on the plate's top, 0.25 m ahead of the rear axle and some 1.19 m over flat ground, the
+# height of the hauler's and the large loader's pins, so it takes what they take; the step script rates both axle lines
+# with the coupled eye's load at this point.
+[[hitch]]
+name = "fifth_wheel"
+body = "chassis"
+at = [0.0, 0.35, -1.25]
+ask_reach = 4.0
+keep_reach = 8.0
+couple = "attach.value"
+brake = "drive.brake"
+unseated = "brake"
+outlet = "outlet.value"
+takes = ["wheeled_crusher", "screener"]
+
+[[recovery]]
+body = "chassis"
+side = "front"
+at = [0.0, -0.05, 3.02]
+
+[[recovery]]
+body = "chassis"
+side = "rear"
+at = [0.45, -0.05, -2.52]
+
+[[recovery]]
+body = "chassis"
+side = "rear"
+at = [-0.45, -0.05, -2.52]
+
+# A six-cylinder diesel heard off the engine's revs and the road drive's load, with no recordings.
+[[engine_voice]]
+name = "engine_voice"
+engine = "engine"
+gain = 0.3
+cylinders = 6

@@ -30,13 +30,19 @@ A refused mod's line is on the Mods page and in the log. It names the file and t
 | `[[seat]] 'cab' with no [[engine]]: ...` | Every seat has its engine. |
 | `[[engine]] 'engine' has neither a seat nor a run: nothing would start it, ...` | An engine is started by its seat's taking or by its `run` signal, such as a panel switch's value. |
 | `[[engine]] 'engine' has both a seat and a run: ...` | An engine is started from its seat or by a signal, not both: a seated machine's engine is its seat's. |
-| `[[control]] 'lift' is on no [[panel]] of a machine with no [[seat]], [hooks] or [s_pins]: nothing could work it, ...` | On a machine without a seat, put the control on a `[[panel]]`. |
+| `[[control]] 'lift' is on no [[panel]] of a machine with no [[seat]], [hooks], [s_pins] or [tow_eye]: nothing could work it, ...` | On a machine without a seat, put the control on a `[[panel]]`. |
 | `[[panel]] 'box' controls names 'lift', which [[panel]] 'rear' works: ...` | A control is worked from one panel. |
 | `[[panel]] 'box' controls names more than one axis or hold: ...` | The Trailer jack keys work one held control at a panel; put another on a panel of its own. |
 | `[[control]] 'legs' has needs and no [[panel]] works it: ...` | `needs` and `prompts` are a panel control's. |
 | `[[control]] 'legs' needs = 'engine.runing' names no output of [[engine]] 'engine': its outputs are ...` | A condition names a signal, with or without `not ` before it. |
 | `[[control]] 'jack' prompts[0] text must be an array of two lines, an axis's in its ends' order, ...` | An axis's prompt says each end; any other control's says one line. |
-| `[[seat]] 'cab' on a machine with no [[track_pair]], [[wheel_drive]] or [[road_drive]]: ...` | A seat drives its tracks or its wheels. |
+| `[[seat]] 'cab' on a machine with no [[track_pair]], [[wheel_drive]], [[road_drive]] or [[motor]]: ...` | A seat drives its tracks or its wheels: on `[[wheel]]` rows, through a `[[motor]]`. |
+| `[[wheel]] beside [[axle]]: an item stands on [[wheel]] rows or on the older rows, [wheels], [[axle]], [[bogie]], [[track_pair]], their drives and [tow_eye], not both` | See "Two kinds of running gear". |
+| `[[track]] 'left_track' path names 'left_road_a', on a tyre mount: a track's station is a strut` | A track's wheels are on struts. |
+| `[[diff]] 'rear' in = 'front_left', a [[wheel]]: a wheel is a leaf, which turns nothing` | A wheel or a track is where a shaft ends: give the row a shaft of its own as its `in`. |
+| `[[gear]] 'box' out = 'prop' turns nothing: a shaft ends in a [[wheel]] or a [[track]], or is the in of a row` | A shaft goes on down to a wheel or a track. |
+| `[[brake]] 'service' on = 'left_road_a', a wheel in [[track]] 'left_track''s path: it turns with its track, which is the shaft` | Name the track, not its wheel. |
+| `[[frame]] 'pod' is free with no [[wheel]] under it: a free frame turns by its wheels' loads` | A free frame carries a wheel, or a frame that carries one. |
 | `[[jaw]] 'rock' onto = 'side' names no [[belt]]: nothing takes what it chews` | A jaw chews onto one of the item's belts. |
 | `[[track_pair]] 'tracks' with no [[hydrostatic_drive]]: ...` | Every track pair has its drive. |
 | `[[joint]] 'blade_mount' axis 'level' is set = true and the item has no [scripts] step: ...` | A set axis stands where the step script sets it. |
@@ -66,9 +72,9 @@ A script that stops does not refuse the mod: the log has its line, `mod <id>: sc
 
 What is not possible yet:
 
-- One of each: one driver's seat, one engine, one pump, at most 4 panels of 8 controls, 24 toggles on them together, one drive, one select, one grade hold, one hitch, one winch, on the first body, one deck, on its one body, one screen, one driver, one of each voice but up to 4 loop voices, one body with a cut face, at most 2 belts, at most 4 intakes, at most 4 shakers and one jaw.
+- One of each: one driver's seat, one engine, one pump, at most 4 panels of 8 controls, 24 toggles on them together, one drive of the older rows' three, one select, one grade hold, one hitch, one winch, on the first body, one deck, on its one body, one screen, one driver, one of each voice but up to 4 loop voices, one body with a cut face, at most 2 belts, at most 4 intakes, at most 4 shakers and one jaw.
 - A belt carries loose material alone: a stone on it is a body the belt does not move, and nothing but its container and its intakes lays on it yet. An intake takes loose material alone and lays it on a belt: a stone in its box is a body it leaves, and it has no hold of its own and throws nothing.
-- Tracks come as one pair, the two belts mirrored, on a rigid frame, the game's dozer's, driven by a hydrostatic drive whose range caps the levers' stroke; there are no sprung track stations. Wheels come in mirrored pairs on rigid axles or walking beams, sprung as the game's wheeled machines are. A wheel steers only on a road drive's first axle, both of its wheels at one angle, the game's truck's, with no Ackermann; any other wheeled machine steers by an articulation. A road drive's axles are the machine's first wheels, and its steer is the input's or a signal's, never a ram's or a script's.
+- On the older rows, tracks come as one pair, the two belts mirrored, on a rigid frame, the game's dozer's, driven by a hydrostatic drive whose range caps the levers' stroke, with no sprung track stations; wheels come in mirrored pairs on rigid axles or walking beams, sprung as the game's wheeled machines are; a wheel steers only on a road drive's first axle, both of its wheels at one angle, the game's truck's, and any other wheeled machine steers by an articulation; a road drive's axles are the machine's first wheels, and its steer is the input's or a signal's, never a ram's or a script's. The running gear's rows have none of these limits, and limits of their own (see "What the running gear does not do yet").
 - A gimbal's ram axes and an articulation stand at 0 at rest, the pose the file draws; only a hinge or a slider takes a start.
 - A posed part is a shape of its carrier and nothing else: no joint the physics works hangs from it, and its contacts read as its carrier's.
 - A passenger seat faces the item's forward on its body, and rides as a drawn figure only: it has no controls, and a passenger cannot drive, work or brake the machine.

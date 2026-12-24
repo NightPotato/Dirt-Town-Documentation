@@ -11,6 +11,8 @@
     * [Seat, Engine, Controls and Panels](_making/seat-engine-controls.md)
     * [Pump, Rams, Steers and Roll Springs](_making/hydraulics.md)
     * [Tracks, Wheels and Drives](_making/tracks-wheels-drives.md)
+    * [Wheel, Frame and Drivetrain Rows](_making/running-gear.md)
+    * [The Grade Hold](_making/grade-hold.md)
     * [Hitch and Tow Eye](_making/hitch-and-tow-eye.md)
     * [Containers, Belts, Jaws, Tailgate, Winch, Deck](_making/work-equipment.md)
     * [Bracket and Quick Coupler](_making/bracket-and-coupler.md)

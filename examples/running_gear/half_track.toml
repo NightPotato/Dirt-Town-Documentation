@@ -1,0 +1,295 @@
+# A half-track of some 9 t, written for this guide rather than restated from the game: no model, so its body is drawn
+# as its boxes and its tyres as the game's own wheels. It stands on the running gear's rows: two steered axles of tyres
+# in front, each tyre on a strut under a kingpin `[[frame]]` the Steer control turns, and a `[[track]]` each side behind
+# them, a raised drive sprocket, four road wheels and a raised idler. One `[[motor]]` drives a box that shifts itself,
+# its shaft feeding the tracks' differential, which the Track lock toggle locks, and, through a clutch the Front drive
+# toggle engages, the two front axles'.
+#
+# One frame for every position: +x the machine's left, +y up, +z forward, its origin in the hull 0.2 m under its top,
+# which stands about 0.94 m over flat ground.
+
+name = "Half-track"
+
+# One body: the hull between the running gear, the deck over the tracks, the bonnet and the cab. Its centre of mass
+# stands 0.3 m behind the middle, so the tyres carry some 40% and the tracks the rest.
+[[body]]
+name = "hull"
+mass = 9000
+center_of_mass = [0.0, 0.0, -0.3]
+damping = { linear = 0.05, angular = 0.2 }
+hull = true
+grains = true
+shape = [
+  { box = [0.70, 0.35, 3.40], at = [0.0, -0.15, 0.0] },   # the hull, z -3.40 to 3.40, its belly 0.44 m over the ground
+  { box = [1.25, 0.40, 2.20], at = [0.0, 0.60, -1.20] },  # the deck over the tracks, z -3.40 to 1.00
+  { box = [0.70, 0.35, 1.20], at = [0.0, 0.55, 2.20] },   # the bonnet, z 1.00 to 3.40
+  { box = [1.10, 0.45, 0.60], at = [0.0, 1.45, 0.40] },   # the cab over the deck's front
+]
+
+# The kingpins: a frame over each tyre's strut, turned about its upright by the Steer control, left positive. The first
+# axle turns its inner tyre further than its outer, a nod to Ackermann; the second axle turns less.
+[[frame]]
+name = "kingpin_front_left"
+parent = "hull"
+at = [1.0, -0.20, 2.70]
+turn = { axis = [0, 1, 0], min_deg = -26, max_deg = 30 }
+ask = "steer.value"
+rate = 40
+
+[[frame]]
+name = "kingpin_front_right"
+like = "kingpin_front_left"
+at = [-1.0, -0.20, 2.70]
+turn = { axis = [0, 1, 0], min_deg = -30, max_deg = 26 }
+
+[[frame]]
+name = "kingpin_second_left"
+like = "kingpin_front_left"
+at = [1.0, -0.20, 1.50]
+turn = { axis = [0, 1, 0], min_deg = -16, max_deg = 16 }
+
+[[frame]]
+name = "kingpin_second_right"
+like = "kingpin_second_left"
+at = [-1.0, -0.20, 1.50]
+
+# The tyres, each on a strut under its kingpin.
+[[wheel]]
+name = "front_left"
+on = "kingpin_front_left"
+at = [1.0, -0.20, 2.70]
+strut = { travel = [0.05, 0.30], freq = 1.5, damping = 0.4 }
+radius = 0.55
+width = 0.35
+mass = 100
+ride_damping = 0.3
+longitudinal_friction = 0.5
+lateral_friction = 0.5
+slide_shear = 1.0
+tyre_pressure = 200
+
+[[wheel]]
+name = "front_right"
+like = "front_left"
+on = "kingpin_front_right"
+at = [-1.0, -0.20, 2.70]
+
+[[wheel]]
+name = "second_left"
+like = "front_left"
+on = "kingpin_second_left"
+at = [1.0, -0.20, 1.50]
+
+[[wheel]]
+name = "second_right"
+like = "front_left"
+on = "kingpin_second_right"
+at = [-1.0, -0.20, 1.50]
+
+# The left track's path from front to back: the raised drive sprocket, four road wheels on struts and the raised idler.
+# Each road wheel's shoe is its share of the belt on the ground, 0.6 m of their 0.62 m spacing: at 0.4 m the shoes stood
+# 28 cm deep in wet topsoil where the tyres stood 8 cm, at 0.6 m 6 cm.
+[[wheel]]
+name = "left_sprocket"
+on = "hull"
+at = [1.0, -0.15, -0.40]
+strut = { travel = [0.05, 0.30], freq = 2.0, damping = 0.5 }
+radius = 0.35
+width = 0.45
+mass = 80
+
+[[wheel]]
+name = "left_road_a"
+on = "hull"
+at = [1.0, -0.40, -1.00]
+strut = { travel = [0.05, 0.30], freq = 2.0, damping = 0.5 }
+radius = 0.30
+width = 0.45
+mass = 60
+flat_length = 0.6
+
+[[wheel]]
+name = "left_road_b"
+like = "left_road_a"
+at = [1.0, -0.40, -1.62]
+
+[[wheel]]
+name = "left_road_c"
+like = "left_road_a"
+at = [1.0, -0.40, -2.24]
+
+[[wheel]]
+name = "left_road_d"
+like = "left_road_a"
+at = [1.0, -0.40, -2.86]
+
+[[wheel]]
+name = "left_idler"
+like = "left_sprocket"
+at = [1.0, -0.15, -3.40]
+radius = 0.30
+mass = 60
+
+[[wheel]]
+name = "right_sprocket"
+like = "left_sprocket"
+at = [-1.0, -0.15, -0.40]
+
+[[wheel]]
+name = "right_road_a"
+like = "left_road_a"
+at = [-1.0, -0.40, -1.00]
+
+[[wheel]]
+name = "right_road_b"
+like = "left_road_a"
+at = [-1.0, -0.40, -1.62]
+
+[[wheel]]
+name = "right_road_c"
+like = "left_road_a"
+at = [-1.0, -0.40, -2.24]
+
+[[wheel]]
+name = "right_road_d"
+like = "left_road_a"
+at = [-1.0, -0.40, -2.86]
+
+[[wheel]]
+name = "right_idler"
+like = "left_idler"
+at = [-1.0, -0.15, -3.40]
+
+[[track]]
+name = "left_track"
+path = ["left_sprocket", "left_road_a", "left_road_b", "left_road_c", "left_road_d", "left_idler"]
+inertia = 20
+lateral_friction = 1.0
+
+[[track]]
+name = "right_track"
+like = "left_track"
+path = ["right_sprocket", "right_road_a", "right_road_b", "right_road_c", "right_road_d", "right_idler"]
+
+[[seat]]
+name = "cab"
+body = "hull"
+eye = [0.50, 1.55, 0.50]
+fov_deg = 80
+chase_focus = { body = "hull", at = [0.0, 0.8, -0.5] }
+chase_set = "drive"
+chase_speed_full = 12
+chase_distance_scale = 1.4
+
+[[control]]
+name = "throttle"
+label = "Drive"
+kind = "axis"
+ends = ["reverse", "forward"]
+key = "W / S"
+pad = "RT / LT"
+stick = ["-left y", "pedals x / pedals y"]
+
+[[control]]
+name = "steer"
+label = "Steer"
+kind = "axis"
+ends = ["right", "left"]
+key = "A / D"
+pad = "-LS x"
+stick = ["-left x", "-wheel x"]
+
+[[control]]
+name = "brake"
+label = "Brake"
+kind = "hold"
+key = "Space"
+pad = "d-pad left"
+stick = "left button 2"
+
+[[control]]
+name = "four_wd"
+label = "Front drive"
+kind = "toggle"
+key = "F"
+pad = "d-pad up"
+
+[[control]]
+name = "diff_lock"
+label = "Track lock"
+kind = "toggle"
+key = "L"
+pad = "d-pad down"
+
+[[engine]]
+name = "engine"
+seat = "cab"
+start_s = 1.2
+idle_rpm = 700
+rated_rpm = 2400
+
+# The drivetrain. 1300 N m through a box of four that shifts itself and a rear differential of 6.8 on the tracks' 0.3 m
+# shoes: some 66 kN of push in first, and 11.1 m/s at the rated revs in top; the front differentials' 12.47 is the rear's
+# times 0.55 over 0.3, so a tyre runs at the track's speed. Negative throttle drives backward through the same ratios.
+[[motor]]
+name = "diesel"
+engine = "engine"
+out = "crank"
+throttle = "throttle.value"
+torque = 1300
+torque_curve = [0.8, 1.0, 0.85]
+torque_peak_at = 0.55
+inertia = 0.4
+
+[[gear]]
+name = "box"
+in = "crank"
+out = "prop"
+ratios = [4.5, 2.6, 1.6, 1.0]
+
+[[diff]]
+name = "rear"
+in = "prop"
+out = ["left_track", "right_track"]
+ratio = 6.8
+lock = "diff_lock.value"
+
+[[clutch]]
+name = "front_drive"
+in = "prop"
+out = "front_prop"
+engage = "four_wd.value"
+
+[[diff]]
+name = "front_axle"
+in = "front_prop"
+out = ["front_left", "front_right"]
+ratio = 12.47
+
+[[diff]]
+name = "second_axle"
+like = "front_axle"
+out = ["second_left", "second_right"]
+
+[[brake]]
+name = "service"
+on = ["front_left", "front_right", "second_left", "second_right", "left_track", "right_track"]
+torque = 5000
+ask = "brake.value"
+unseated = 1
+
+[[recovery]]
+body = "hull"
+side = "front"
+at = [0.0, -0.20, 3.42]
+
+[[recovery]]
+body = "hull"
+side = "rear"
+at = [0.0, -0.20, -3.42]
+
+[[engine_voice]]
+name = "engine_voice"
+engine = "engine"
+gain = 0.3
+cylinders = 6

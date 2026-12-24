@@ -181,3 +181,12 @@ input[type=search] {
 .search .clear-button::before { transform: rotate(45deg); }
 .search .clear-button::after  { transform: rotate(-45deg); }
 .search .clear-button:hover { background: var(--dt-yellow); }
+
+/* Disclaimer footer, at the bottom of every sheet */
+.dt-footer {
+    margin-top: 3em; padding-top: 1em;
+    border-top: 3px solid var(--dt-ink);
+    font-size: .8em; line-height: 1.5; text-align: center;
+    color: #4b4228;
+}
+.dt-footer strong { color: var(--dt-ink); }

@@ -1,0 +1,284 @@
+# A tracked carrier of some 6 t whose front tracks steer like an axle, written for this guide rather than restated from
+# the game: no model, so its hull is drawn as its boxes. Its front is one bogie, a `[[frame]]` turning about its upright
+# on the hull's centreline as the Steer control asks, carrying two short `[[track]]`s, left and right, each a raised
+# idler and three road wheels on struts; its rear two `[[track]]`s are fixed to the hull, each a raised idler, four road
+# wheels and a raised drive sprocket, and have belt hulls. A track on a moving frame has none, so the front stations step
+# onto what they meet, and a station the bogie sweeps scrubs nothing. One `[[motor]]` drives a box that shifts itself,
+# its shaft feeding the rear `[[diff]]` and, through a `[[clutch]]` the Front drive toggle engages, the front one, and one
+# service `[[brake]]` holds all four tracks.
+#
+# One frame for every position: +x the machine's left, +y up, +z forward, its origin in the hull 0.25 m under its top,
+# which stands about 0.9 m over flat ground.
+
+name = "Bogie carrier"
+
+[[body]]
+name = "hull"
+mass = 6000
+center_of_mass = [0.0, 0.0, 0.0]
+damping = { linear = 0.05, angular = 0.2 }
+hull = true
+grains = true
+shape = [
+  { box = [0.60, 0.35, 2.70], at = [0.0, 0.00, 0.0] },   # the hull, z -2.70 to 2.70, its belly 0.55 m over the ground
+  { box = [1.30, 0.25, 1.40], at = [0.0, 0.60, -1.3] },  # the deck over the rear tracks
+  { box = [0.75, 0.50, 0.60], at = [0.0, 0.85, 0.6] },   # the cab
+]
+
+# The bogie: one frame under the front turning about its upright, left positive. Its farthest hub, an idler, stands
+# 1.25 m from the pin, so a tick's turn is held to 0.01 m there, 0.48 rad a second at 60 Hz, 27.5 degrees; it is asked
+# at 20.
+[[frame]]
+name = "bogie"
+parent = "hull"
+at = [0.0, -0.25, 1.6]
+turn = { axis = [0, 1, 0], min_deg = -25, max_deg = 25 }
+ask = "steer.value"
+rate = 20
+
+# The front left track from front to back: the raised idler and three road wheels, each on a 0.45 m shoe; the right's
+# its rows moved.
+[[wheel]]
+name = "front_left_idler"
+on = "bogie"
+at = [1.0, -0.20, 2.35]
+strut = { travel = [0.05, 0.25], freq = 2.0, damping = 0.5 }
+radius = 0.25
+width = 0.45
+mass = 50
+
+[[wheel]]
+name = "front_left_road_a"
+on = "bogie"
+at = [1.0, -0.40, 2.00]
+strut = { travel = [0.05, 0.25], freq = 2.0, damping = 0.5 }
+radius = 0.25
+width = 0.45
+mass = 50
+flat_length = 0.45
+
+[[wheel]]
+name = "front_left_road_b"
+like = "front_left_road_a"
+at = [1.0, -0.40, 1.55]
+
+[[wheel]]
+name = "front_left_road_c"
+like = "front_left_road_a"
+at = [1.0, -0.40, 1.10]
+
+[[wheel]]
+name = "front_right_idler"
+like = "front_left_idler"
+at = [-1.0, -0.20, 2.35]
+
+[[wheel]]
+name = "front_right_road_a"
+like = "front_left_road_a"
+at = [-1.0, -0.40, 2.00]
+
+[[wheel]]
+name = "front_right_road_b"
+like = "front_left_road_a"
+at = [-1.0, -0.40, 1.55]
+
+[[wheel]]
+name = "front_right_road_c"
+like = "front_left_road_a"
+at = [-1.0, -0.40, 1.10]
+
+# The rear left track from front to back: the raised idler, four road wheels and the raised drive sprocket.
+[[wheel]]
+name = "rear_left_idler"
+like = "front_left_idler"
+on = "hull"
+at = [1.0, -0.20, 0.20]
+
+[[wheel]]
+name = "rear_left_road_a"
+like = "front_left_road_a"
+on = "hull"
+at = [1.0, -0.40, -0.20]
+
+[[wheel]]
+name = "rear_left_road_b"
+like = "rear_left_road_a"
+at = [1.0, -0.40, -0.65]
+
+[[wheel]]
+name = "rear_left_road_c"
+like = "rear_left_road_a"
+at = [1.0, -0.40, -1.10]
+
+[[wheel]]
+name = "rear_left_road_d"
+like = "rear_left_road_a"
+at = [1.0, -0.40, -1.55]
+
+[[wheel]]
+name = "rear_left_sprocket"
+like = "rear_left_idler"
+at = [1.0, -0.15, -1.95]
+radius = 0.30
+mass = 60
+
+[[wheel]]
+name = "rear_right_idler"
+like = "rear_left_idler"
+at = [-1.0, -0.20, 0.20]
+
+[[wheel]]
+name = "rear_right_road_a"
+like = "rear_left_road_a"
+at = [-1.0, -0.40, -0.20]
+
+[[wheel]]
+name = "rear_right_road_b"
+like = "rear_left_road_a"
+at = [-1.0, -0.40, -0.65]
+
+[[wheel]]
+name = "rear_right_road_c"
+like = "rear_left_road_a"
+at = [-1.0, -0.40, -1.10]
+
+[[wheel]]
+name = "rear_right_road_d"
+like = "rear_left_road_a"
+at = [-1.0, -0.40, -1.55]
+
+[[wheel]]
+name = "rear_right_sprocket"
+like = "rear_left_sprocket"
+at = [-1.0, -0.15, -1.95]
+
+[[track]]
+name = "front_left_track"
+path = ["front_left_idler", "front_left_road_a", "front_left_road_b", "front_left_road_c"]
+inertia = 8
+lateral_friction = 1.0
+
+[[track]]
+name = "front_right_track"
+like = "front_left_track"
+path = ["front_right_idler", "front_right_road_a", "front_right_road_b", "front_right_road_c"]
+
+[[track]]
+name = "rear_left_track"
+path = ["rear_left_idler", "rear_left_road_a", "rear_left_road_b", "rear_left_road_c", "rear_left_road_d", "rear_left_sprocket"]
+inertia = 12
+lateral_friction = 1.0
+
+[[track]]
+name = "rear_right_track"
+like = "rear_left_track"
+path = ["rear_right_idler", "rear_right_road_a", "rear_right_road_b", "rear_right_road_c", "rear_right_road_d", "rear_right_sprocket"]
+
+[[seat]]
+name = "cab"
+body = "hull"
+eye = [0.35, 1.10, 0.80]
+fov_deg = 80
+chase_focus = { body = "hull", at = [0.0, 0.8, 0.0] }
+chase_set = "drive"
+chase_speed_full = 12
+chase_distance_scale = 1.3
+
+[[control]]
+name = "throttle"
+label = "Drive"
+kind = "axis"
+ends = ["reverse", "forward"]
+key = "W / S"
+pad = "RT / LT"
+stick = ["-left y", "pedals x / pedals y"]
+
+[[control]]
+name = "steer"
+label = "Steer"
+kind = "axis"
+ends = ["right", "left"]
+key = "A / D"
+pad = "-LS x"
+stick = ["-left x", "-wheel x"]
+
+[[control]]
+name = "brake"
+label = "Brake"
+kind = "hold"
+key = "Space"
+pad = "d-pad left"
+stick = "left button 2"
+
+[[control]]
+name = "front_drive"
+label = "Front drive"
+kind = "toggle"
+key = "F"
+pad = "d-pad up"
+
+[[engine]]
+name = "engine"
+seat = "cab"
+start_s = 1.2
+idle_rpm = 750
+rated_rpm = 2600
+
+# The drivetrain. 800 N m through a box of four that shifts itself and two differentials of 6.2 on the tracks' 0.25 m
+# shoes: some 40 kN of push in first with the front drive engaged, and 11.0 m/s at the rated revs in top.
+[[motor]]
+name = "diesel"
+engine = "engine"
+out = "crank"
+throttle = "throttle.value"
+torque = 800
+torque_curve = [0.8, 1.0, 0.85]
+torque_peak_at = 0.55
+inertia = 0.3
+
+[[gear]]
+name = "box"
+in = "crank"
+out = "prop"
+ratios = [4.0, 2.4, 1.5, 1.0]
+
+[[diff]]
+name = "rear_axle"
+in = "prop"
+out = ["rear_left_track", "rear_right_track"]
+ratio = 6.2
+
+[[clutch]]
+name = "front_clutch"
+in = "prop"
+out = "front_prop"
+engage = "front_drive.value"
+
+[[diff]]
+name = "front_axle"
+in = "front_prop"
+out = ["front_left_track", "front_right_track"]
+ratio = 6.2
+
+[[brake]]
+name = "service"
+on = ["front_left_track", "front_right_track", "rear_left_track", "rear_right_track"]
+torque = 3000
+ask = "brake.value"
+unseated = 1
+
+[[recovery]]
+body = "hull"
+side = "front"
+at = [0.0, -0.10, 2.72]
+
+[[recovery]]
+body = "hull"
+side = "rear"
+at = [0.0, -0.10, -2.72]
+
+[[engine_voice]]
+name = "engine_voice"
+engine = "engine"
+gain = 0.3
+cylinders = 4

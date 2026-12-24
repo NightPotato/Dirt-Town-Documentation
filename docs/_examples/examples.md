@@ -1,6 +1,6 @@
 # The Examples
 
-The zip's seven examples are machines of the game written as mods, every figure the same as the machine you drive in the game, each with the game's own model and recordings. Copy any of them into your mods folder and it is at the station beside the game's own. Between them every row kind in this guide is used, and their files are commented row by row. Read them beside this guide, and start a mod of your own from the one nearer to it.
+Seven of the zip's nine examples are machines of the game written as mods, every figure the same as the machine you drive in the game, each with the game's own model and recordings, and `examples/tipping_trailer` holds one machine of its own beside the game's, a three-axle tipper drawn as its boxes. The eighth, `examples/semi_trailer`, is two machines of its own drawn the same way, a tractor unit and the tipping semi-trailer it carries on its fifth wheel, and the ninth, `examples/running_gear`, three machines of its own on the running gear's rows. Copy any of them into your mods folder and it is at the station beside the game's own. Between them every row kind in this guide is used, and their files are commented row by row. Read them beside this guide, and start a mod of your own from the one nearer to it.
 
 ## crawler_dozer
 
@@ -135,6 +135,7 @@ The zip's seven examples are machines of the game written as mods, every figure 
 - A tow eye, `[tow_eye]`, which makes the item a towed machine, `like = "trailer"` the game's tipping trailer, so the station fits it where it fits that one: its eye, how far off a pin it still couples (`reach`, `reach_y`) and how fast it is drawn on, and how far it turns on the pin. Its tyres' brake is `[wheels] brake_torque`, which the carrier's brake works while it is coupled and which stands on set down. The drawbar itself is a box in the frame's `shape`.
 - A jack made of ordinary rows: a `jack` foot body on a posed `leg` slider under the frame, a part of the frame's one body as the game's jack's foot is, drawn by the model's `jack_leg` part, a `[[ram]]` with `pump = "hand"` that moves it with no engine, asked by an axis control on a `[[panel]]` at the crank, which a player on foot works with the Trailer jack keys, and a step script, `tipping_trailer.luau`, that winds it all the way up from the moment it is coupled until a hand takes the crank, reading `machine.coupled()`. The eye's `jack` names the slider, so wherever it is set down or respawned the leg is wound to the ground as the game's trailer's is, 0.30 m on flat ground.
 - A frame on one axle line: two `[[axle]]` rows of undriven tyres on a `[[bogie]]`'s walking beams, the frame's origin on the ground under the tandem's middle, its tyres rated on the weight the eye leaves them.
+- In its second item, the three-axle tipper below, three plain axle lines, two more hydraulic functions worked from the carrier's seat, and a machine with no model.
 - A box tipped from the carrier's seat: the bed is a body on the `tip` hinge and its `[[ram]]` has `pump = "outlets"`, so the carrier's rear outlets raise and lower it while it is coupled and it holds where it stands set down.
 - A plain box for its load, `[[container]] box`, and a tailgate that is a body on a hinge of its own, held shut by the container's `gate` until the box tips past `latch_deg` and hanging free past that, so the load pours out under it.
 - Plates that stand on a heap they tip onto: the bed's and the tailgate's `cut` with `push = false`, and `tool_coat = false`, so they wear the body's colour and not a tool's dirt. The tailgate states its `inertia`.
@@ -143,15 +144,25 @@ The zip's seven examples are machines of the game written as mods, every figure 
 
 | File | What it is |
 |---|---|
-| `mod.toml` | The manifest: the mod's id, name and its one item. |
+| `mod.toml` | The manifest: the mod's id, name and its two items, the tandem tipper and the three-axle tipper. |
 | `tipping_trailer.toml` | The item file: four bodies (frame, bed, tailgate, the jack's foot, a posed part of the frame), the tip hinge, the tailgate's hinge and the jack's posed slider, the tip ram and the jack's hand ram, the crank's control and panel, the box container and its gate, the tow eye, four tyres on two axles and a bogie, three recovery points, the model and its colours. |
 | `tipping_trailer.luau` | The step script: the jack wound up once coupled. |
 | `tipping_trailer.mesh` | The packed model. |
 | `tipping_trailer.coarse` | The model's far copy. |
 | `tipping_trailer.walk.toml` | The walk surface, its hulls on the frame, the bed and the tailgate. |
 | `tipping_trailer_rig.toml` | The rig file: the four tyres at their hubs and the tip ram's six stages. |
+| `three_axle_trailer.toml` | The second item's file: five bodies (frame, bed, tailgate, cover, the leg's foot, a posed part of the frame), the tip, tailgate and cover hinges and the leg's posed slider, the tip ram and two asked rams on the outlets, two seat controls, the box container and its gate, the tow eye, six tyres on three axles, three recovery points. |
+| `three_axle_trailer.luau` | Its step script: the support leg raised once coupled. |
 
 Getting it into play: order it at the forward station's TRAILERS, back a machine's pin up to its eye and press Hitch, or walk up to the hitch and press Use; if the eye stands too low or too high for the pin, wind the jack at its crank first. A site starts one standing with an `[[attachment]]` row of `kind = "tipping_trailer"`, its id, and coupled on a carrier's pin where the carrier's row states `trailer = "tipping_trailer"`. A save keeps it, its jack's and its bed's and tailgate's positions, and in a session every player hitches, winds and tows it as they do the game's trailers.
+
+The second item, `three_axle_trailer`, at the station among the trailers as "Three-axle tipping trailer", is not the game's: a 15 t class tipper written for this guide, the place to start a trailer of your own. It has no `[model]`, so each body is drawn as its boxes and its tyres as the game's own wheels in `[wheels] color`, and no figure of it is the game's. It shows, key by key:
+
+- Three axle lines beside `[tow_eye]`: three plain `[[axle]]` rows 1.25 m apart, the middle one under the frame's origin so the six wheels' mean z is 0, every hub the tyres' `radius` up. Plain axles are rigid in the frame, so its `eye` stands at 0.57 m, the height of the game truck's pin and the flatbed truck's: on a pin much higher, the hauler's or the loader's, the frame pitches nose up and the front axle hangs.
+- Two hydraulic functions worked from the carrier's seat beside the tip ram: two `[[ram]]` rows with `pump = "outlets"`, each with its own `ask`, fed by the carrier's pump while it is coupled and its engine runs, at the carrier's Hydraulic speed, and each holding where it stands let go or set down. The tip ram, the one outlets ram with no `ask`, is still the carrier's Rear hydraulics.
+- Their controls, `[[control]]` rows on no `[[panel]]`: Support leg and Cover, which the carrier's seat works while the eye is coupled, shown on the Controls page under the item's name, with default keys (`key`) that no seat that tows it uses.
+- A hydraulic support leg in place of the tandem's hand-wound jack: the `foot` body on the posed `leg` slider under the drawbar, its ram `leg_ram` asked by Support leg, and the eye's `jack` naming the slider, so a site, a delivery or a respawn stands it on the leg as the tandem stands on its jack. The step script, `three_axle_trailer.luau`, asks the ram up from the tick it is coupled (`machine.coupled()`, `Ram:ask`) until the driver works the leg, so it is not dragged away down.
+- A cover over the box: the `cover` body, one lid on a hinge along the left side's top edge, hanging from the bed so it tips with it, its ram `cover_ram` asked by Cover. Shut, the loose dirt rests on it (`grains = true`), so open it to load.
 
 ## wheeled_crusher
 
@@ -180,5 +191,41 @@ Getting it into play: order it at the forward station's TRAILERS, back a machine
 | `rock_crushing.wav`, `rock_crushing_active.wav` | The crushing loop and the rock in the jaw. |
 
 Getting it into play: order it at the forward station's TRAILERS and tow it on any pin, or start one on a site with an `[[attachment]]` row of `kind = "jaw_crusher"`. A site's own stands itself on its legs from the start. Set one down, walk to the control box and press Use to start the crusher, then once its engine runs step to the level button a metre toward the drawbar and press Use to level it on its legs; tip or pour material into the hopper and it comes off the belt's head crushed. A save keeps it, its legs' and jack's positions and its switches, and in a session every player works its panels as they do the game's crusher's.
+
+## semi_trailer
+
+`examples/semi_trailer` is two machines of its own, not the game's, written for this guide with no model, so each body is drawn as its boxes and the tyres as the game's own wheels: a cab-over tractor unit, at the station as "Tractor unit", and a tandem-axle tipping semi-trailer, at the station among the trailers as "Tipping semi-trailer". The tractor's seat, engine, controls and road drive are the flatbed truck's rows, its drive given a diesel's torque and four gears for a laden trailer behind it; the semi-trailer is built as the three-axle tipper is, its eye high on its nose. It shows what the other seven do not:
+
+- A fifth wheel: the tractor's `[[hitch]]` is a pin on a plate over the frame's tail, 0.25 m ahead of the rear axle and 1.19 m over the ground, and its step script, `semi_tractor.luau`, reads the load the coupled trailer's eye leaves on the pin, `machine.pin_load()`, and rates both axle lines' springs with it at the pin, `machine.rate(kg, pin)`, every tick. With 15 t in the box that is some 5.6 t, and the tractor's rear stands within a few millimetres of its height alone, where on springs rated for the tractor alone it would sag some 10 cm.
+- A semi-trailer's eye: `[tow_eye]` under the rails' front, 6.5 m ahead of the tandem's middle, at the fifth wheel's height, and `yaw_max_deg = 120`, so the trailer turns past a right angle on the pin and the tractor can turn under it. Only the pin's own body is kept from colliding with a coupled trailer, and the tractor is one body, so nothing of the two meets: the cab stands 2.65 m ahead of the pin and the box is 2.5 m wide, which leaves the box's side some 0.44 m behind the cab's corner at the stop. A longer cab or a wider box would need a smaller `yaw_max_deg`.
+- `like = "wheeled_crusher"`: the fifth wheel stands at about the height of the articulated hauler's and the large loader's pins, the pins the game's wheeled crusher couples to, so the station fits the semi-trailer where it fits the crusher, and the tractor's `takes` names the crusher and the screener.
+- A landing leg worked from the carrier's seat, as the three-axle tipper's support leg is, and raised by the step script once coupled.
+
+| File | What it is |
+|---|---|
+| `mod.toml` | The manifest: the mod's id, name and its two items, the tractor unit and the semi-trailer. |
+| `semi_tractor.toml` | The tractor's file: one body (the frame, the engine, the cab and the fifth wheel's plate as four boxes), four wheels on two axles on struts, the engine and the road drive, the seat and five controls, the fifth wheel, three recovery points and the engine's voice with no recordings. |
+| `semi_tractor.luau` | The tractor's step script: both axle lines rated with the load on the fifth wheel. |
+| `semi_trailer.toml` | The semi-trailer's file: four bodies (frame, bed, tailgate, the leg's foot, a posed part of the frame), the tip and tailgate hinges and the leg's posed slider, the tip ram and the leg's asked ram on the outlets, the leg's control, the box container and its gate, the tow eye, four tyres on two axles, three recovery points. |
+| `semi_trailer.luau` | Its step script: the landing leg raised once coupled. |
+
+Getting it into play: order both at the forward station, the tractor among the vehicles and the semi-trailer among the trailers, back the tractor's fifth wheel under the trailer's nose and press Hitch. The trailer is delivered standing on its landing leg with its nose at the fifth wheel's height, and the leg rises once the tractor's engine runs. Its box tips on Rear hydraulics as a tipping trailer's does. A site starts the pair with an `[[attachment]]` row of `kind = "semi_tractor"` whose `trailer = "semi_trailer"`.
+
+## running_gear
+
+`examples/running_gear` is three machines of its own, not the game's, written for this guide with no model, so each body is drawn as its boxes and each wheel as the game's own: the worked examples of the running gear's rows, `[[wheel]]`, `[[frame]]`, `[[track]]` and the drivetrain (see "Two kinds of running gear"). Each is at the station among the vehicles.
+
+- "Half-track", `half_track.toml`: a 9 t hull on two steered axles of tyres, each tyre on a strut under a kingpin frame, the first axle turning its inner tyre 30 degrees and its outer 26, the second 16, and a track each side behind them over a raised drive sprocket, four road wheels and a raised idler. One motor drives a box of four that shifts itself, its shaft feeding the tracks' diff, which the Track lock toggle locks, and, through a clutch the Front drive toggle engages, the two front axles' diffs, geared so a tyre runs at the track's speed; one service brake holds all six.
+- "Quad-track", `quad_track.toml`: an articulated carrier of two bodies on an articulation the Steer control turns, as the articulated hauler's hitch, each half on two track pods, each pod a free frame pitching over its middle road wheel with a track of a raised sprocket, three road wheels and a raised idler. One motor and a box that shifts itself drive a front and a rear diff, each locked by its own toggle, Front lock and Rear lock.
+- "Bogie carrier", `bogie_carrier.toml`: a 6 t tracked carrier whose two front tracks stand on one bogie, a frame turning about the hull's upright as the Steer control asks, and whose two rear tracks are fixed to the hull. A box that shifts itself drives the rear tracks' diff and, through a clutch the Front drive toggle engages, the front tracks'.
+
+| File | What it is |
+|---|---|
+| `mod.toml` | The manifest: the mod's id, name and its three items. |
+| `half_track.toml` | The half-track's file: one body, four kingpin frames, four tyres and twelve track wheels, two tracks, the seat, five controls, the engine, the drivetrain, two recovery points and the engine's voice with no recordings. |
+| `quad_track.toml` | The quad-track's file: two bodies on an articulation and its steer, four pod frames, twenty track wheels, four tracks, the seat, five controls, the engine and the drivetrain. |
+| `bogie_carrier.toml` | The bogie carrier's file: one body, the bogie's frame, eighteen track wheels, four tracks, the seat, four controls, the engine and the drivetrain. |
+
+Getting it into play: order any of the three at the forward station. A site starts one with an `[[attachment]]` row of `kind = "half_track"`, `"quad_track"` or `"bogie_carrier"`.
 
 A good way to start a mod of your own is to copy an example's folder, give it a new mod id and item id, and change it a row at a time, starting the game after each change to read the Mods page.

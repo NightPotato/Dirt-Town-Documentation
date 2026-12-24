@@ -1,0 +1,256 @@
+# A three-axle tipping trailer of the 15 t class, written for this guide rather than restated from the game: no model,
+# so every body is drawn as its boxes and the tyres as the game's own wheels. Its frame stands on six tyres on three
+# plain axles, coupled by any pin hitch that takes the game's tipping trailer, braked by its carrier while coupled and by
+# its parking brake set down. Its box tips back over its rear hinge on the carrier's rear outlets, as the tandem's does,
+# and two more functions are hydraulic, worked from the carrier's seat while it is coupled: a support leg under the
+# drawbar in place of a hand-wound jack, and a cover over the box. Its step script raises the leg once coupled.
+#
+# One frame for every position: +x the left, +y up, +z toward the drawbar, the origin on the ground under the middle
+# axle, level and empty.
+
+name = "Three-axle tipping trailer"
+
+[scripts]
+step = "three_axle_trailer.luau"   # the support leg raised once coupled
+
+# The frame: two rails under the box and the drawbar ahead of them, both boxes of its one shape. Its centre of mass
+# stands a little ahead of the middle axle, so the eye carries a share and the tyres the rest.
+[[body]]
+name = "frame"
+mass = 2400
+center_of_mass = [0.0, 0.70, 0.45]
+friction = 0.6
+damping = { linear = 0.05, angular = 0.2 }
+roll_mass = 3700                           # the frame's mass and the box's, which the tyres roll with the load
+shape = [
+  { box = [0.55, 0.10, 2.75], at = [0.0, 0.72, 0.35] },   # the rails, z -2.40 to 3.10
+  { box = [0.08, 0.06, 0.825], at = [0.0, 0.62, 3.925] },  # the drawbar, z 3.10 to the eye at 4.75
+]
+
+# The box, its origin its tip hinge at the rails' rear end: a floor, two sides and a headboard, 5.3 m by 2.2 m inside
+# with 0.8 m sides, some 9.4 m3 struck. Its plates stand on a heap the box tips onto and take no push from the grains,
+# meet the grains and wear the body's colour, as the tandem's do.
+[[body]]
+name = "bed"
+origin = [0.0, 0.86, -2.40]
+mass = 1300
+cut = { sharpness = 0.02, push = false }
+tool_coat = false
+grains = true
+shape = [
+  { box = [1.15, 0.02, 2.70], at = [0.0, 0.90, 0.31] },    # the floor
+  { box = [0.02, 0.40, 2.66], at = [-1.13, 1.32, 0.31] },  # the right side
+  { box = [0.02, 0.40, 2.66], at = [1.13, 1.32, 0.31] },   # the left side
+  { box = [1.15, 0.40, 0.02], at = [0.0, 1.32, 2.98] },    # the headboard
+]
+
+# The tailgate, its origin its hinge at the top of the box's rear end: one plate down to the floor, latched by the
+# container's gate below. Its inertia is the plate's about its middle, m (hy^2 + hz^2) / 3 about x, stated so no floor
+# raises it.
+[[body]]
+name = "tailgate"
+origin = [0.0, 1.74, -2.39]
+mass = 90
+inertia = [5.055, 36.975, 42.006]
+cut = { sharpness = 0.02, push = false }
+tool_coat = false
+grains = true
+shape = [
+  { box = [1.11, 0.41, 0.02], at = [0.0, 1.33, -2.37] },
+]
+
+# The cover, one lid over the whole box hinged along the left side's top edge: shut it lies on the sides and the
+# grains rest on it, so open it to load. It hangs from the box and tips with it.
+[[body]]
+name = "cover"
+origin = [1.15, 1.74, 0.31]
+mass = 150
+tool_coat = false
+grains = true
+shape = [
+  { box = [1.15, 0.02, 2.70], at = [0.0, 1.76, 0.31] },
+]
+
+# The support leg's foot under the drawbar, 0.5 m behind the eye: a posed part of the frame, a box of its one shape,
+# which lifts the nose when the leg is lowered into the ground and gives to nothing.
+[[body]]
+name = "foot"
+origin = [0.0, 0.33, 4.25]
+shape = [
+  { box = [0.12, 0.03, 0.12], at = [0.0, 0.33, 4.25] },
+]
+
+# The tip hinge about the frame's -x, positive lifting the front, the box resting on the frame at 0.
+[[joint]]
+name = "tip"
+kind = "hinge"
+parent = "frame"
+child = "bed"
+at = [0.0, 0.86, -2.40]
+axis = [-1.0, 0.0, 0.0]
+min_deg = 0
+max_deg = 50
+
+# The tailgate's hinge about the box's +x, positive swinging its foot back, shut at 0.
+[[joint]]
+name = "gate"
+kind = "hinge"
+parent = "bed"
+child = "tailgate"
+at = [0.0, 1.74, -2.39]
+axis = [1.0, 0.0, 0.0]
+min_deg = 0
+max_deg = 100
+
+# The support leg, down the frame's -y from its top: the eye's `jack`, so a site, a delivery or a respawn stands the
+# trailer with the leg lowered to the ground, 0.30 m on flat ground. Posed: it goes where its ram puts it.
+[[joint]]
+name = "leg"
+kind = "slider"
+posed = true
+parent = "frame"
+child = "foot"
+at = [0.0, 0.33, 4.25]
+axis = [0.0, -1.0, 0.0]
+min = 0
+max = 0.60
+
+# The cover's hinge along the left side's top edge, about the box's -z, positive lifting the lid's free edge; open it
+# stands just past upright.
+[[joint]]
+name = "cover"
+kind = "hinge"
+parent = "bed"
+child = "cover"
+at = [1.15, 1.74, 0.31]
+axis = [0.0, 0.0, -1.0]
+min_deg = 0
+max_deg = 95
+
+# The two functions the carrier's seat works while the eye is coupled: controls on no [[panel]], bound and shown on the
+# Controls page under this item's name, on keys no seat that tows it uses.
+[[control]]
+name = "leg"
+label = "Support leg"
+kind = "axis"
+ends = ["raise", "lower"]
+key = "End / Home"
+
+[[control]]
+name = "cover"
+label = "Cover"
+kind = "axis"
+ends = ["close", "open"]
+key = "PageUp / PageDown"
+
+# The leg's ram and the cover's, fed by the carrier's rear outlets while coupled and its engine runs, each asked by its
+# control at the carrier's Hydraulic speed; let go, set down or on a stopped engine each holds where it stands. The leg
+# is posed, so its ram is its rate alone; the cover's lifts the lid's 150 kg at 1.15 m with room to spare.
+[[ram]]
+name = "leg_ram"
+joint = "leg"
+pump = "outlets"
+ask = "leg.value"
+rate = 0.15
+
+[[ram]]
+name = "cover_ram"
+joint = "cover"
+pump = "outlets"
+ask = "cover.value"
+rate_deg = 12
+relief = 8000
+
+# The tip ram, the one outlets ram with no ask: the carrier's rear outlets' spool works it. Rated to lift the box
+# struck full and stalling past some 17 t of load; its spring damped on the box's 1300 kg and its load at the box's
+# middle, 2.70 m ahead of the hinge.
+[[ram]]
+name = "tip_ram"
+joint = "tip"
+pump = "outlets"
+rate_deg = 3.5
+relief = 500000
+inertia = 9477
+load = { container = "bed", reach = 2.70 }
+
+# The load record, a plain box: its inside in the item's frame. The tailgate is latched shut while the box stands under
+# 2 degrees of tip and hangs free past that, and the lip pours once it swings 2 degrees open.
+[[container]]
+name = "bed"
+body = "bed"
+tip = "tip"
+box = { half_width = 1.11, floor_y = 0.92, top_y = 1.72, front_z = 2.96, rear_z = -2.35 }
+gate = { joint = "gate", latch_deg = 2, open_deg = 2 }
+
+# The eye at the drawbar's end, at the height of the game truck's pin: three plain axles are rigid in the frame and all
+# bear only while it stands about level, so a pin much higher than the eye lifts the front axle off the ground. Every
+# pin that takes the game's tipping trailer takes it.
+[tow_eye]
+like = "trailer"
+jack = "leg"
+eye = [0.0, 0.57, 4.75]
+reach = 0.3
+reach_y = 0.5
+draw_rate = 0.5
+yaw_max_deg = 75
+pitch_max_deg = 30
+roll_max_deg = 20
+
+# Six of the tandem's flotation tyres, none driven, all braked by the carrier's pedal while coupled and whole set down.
+[wheels]
+brake_torque = 3000
+radius = 0.43
+width = 0.40
+rim_radius = 0.20
+mass = 60
+tyre_freq = 2.0
+tyre_damping = 0.5
+friction = 1.0
+wear = 3
+tyre_pressure = 120
+shear_gain = 5
+color = [0.10, 0.10, 0.11]
+rolling_resistance = 0.03
+compact_depth = 0.6
+
+# Three plain axles 1.25 m apart, the middle one under the frame's origin, so the mean z of the six wheels is 0, each
+# hub the tyres' radius up.
+[[axle]]
+name = "front_axle"
+body = "frame"
+z = 1.25
+y = 0.43
+track = 1.75
+mount = "tyre"
+
+[[axle]]
+name = "middle_axle"
+body = "frame"
+z = 0.0
+y = 0.43
+track = 1.75
+mount = "tyre"
+
+[[axle]]
+name = "rear_axle"
+body = "frame"
+z = -1.25
+y = 0.43
+track = 1.75
+mount = "tyre"
+
+# The eyes a chain or a line hooks on: the drawbar's eye and a pair on the rails' tail.
+[[recovery]]
+body = "frame"
+side = "front"
+at = [0.0, 0.57, 4.75]
+
+[[recovery]]
+body = "frame"
+side = "rear"
+at = [0.5, 0.72, -2.42]
+
+[[recovery]]
+body = "frame"
+side = "rear"
+at = [-0.5, 0.72, -2.42]

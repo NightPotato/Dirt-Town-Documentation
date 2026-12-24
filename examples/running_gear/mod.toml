@@ -1,0 +1,21 @@
+# Machines of the mod's own on the running gear's rows, `[[wheel]]`, `[[frame]]`, `[[track]]` and the drivetrain's, drawn
+# as their boxes with no model: a half-track, half_track.toml, an articulated carrier on four track pods,
+# quad_track.toml, and a tracked carrier whose front tracks steer on one bogie, bogie_carrier.toml.
+
+format = 2
+id = "running_gear"
+name = "Running gear"
+author = "Dirt Town"
+version = 1
+
+[[item]]
+id = "half_track"
+file = "half_track.toml"
+
+[[item]]
+id = "quad_track"
+file = "quad_track.toml"
+
+[[item]]
+id = "bogie_carrier"
+file = "bogie_carrier.toml"
