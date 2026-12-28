@@ -337,7 +337,9 @@ kind = "select"
 positions = [0.15, 0.3, 0.55, 1.0]           # [drive] ranges
 start = 3                                    # [drive] range_start
 
-# The lift lever, the loaders' Arm row's cells (data/bindings.toml's `loader.lift`).
+# The lift lever, the loaders' Arm row's cells (data/bindings.toml's `loader.lift`), but the pad's, here and on the curl
+# lever the game's hold LB layout's (data/pad_layouts.toml), its default before 2026-12-24: the default now is the bare
+# stick with LB held for the camera, and an item's own pad text has no Camera stick to hand the stick back.
 [[control]]
 name = "lift"
 label = "Arm"
@@ -347,8 +349,8 @@ key = "Down / Up"
 pad = "LB + RS y"
 stick = "right y"
 
-# The curl lever, the loaders' Bucket row's cells (data/bindings.toml's `loader.curl`, but its `key_alt`, which a control
-# has no key for).
+# The curl lever, the loaders' Bucket row's cells (data/bindings.toml's `loader.curl`), but its `key_alt`, which a
+# control has no key for, and the pad's, hold LB's as the lift's is.
 [[control]]
 name = "tilt"
 label = "Bucket"

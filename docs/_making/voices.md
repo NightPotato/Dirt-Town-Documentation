@@ -172,13 +172,17 @@ An arm's hydraulics: one loop while a ram's joint goes up and another while it c
 
 ### `[[loop_voice]]`
 
-A recording played round as recorded, from its start, at its `gain` times the share the render script plays it at (`Voice:play`), eased over 0.3 s, silent until it is played: the game's crusher's rock crushing and its rock in the jaw are two. Up to four on a machine. It plays on every game alike, since the render script runs on each.
+A recording played round as recorded, from its start, at its `gain` times the share the render script plays it at (`Voice:play`), eased over its `ease_s`, silent until it is played: the game's crusher's rock crushing and its rock in the jaw are two. Up to four on a machine. It plays on every game alike, since the render script runs on each.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
 | `name` | id, no other voice row's | required | What `machine.voice` finds it by. |
 | `file` | a WAV name | required | The loop. |
 | `gain` | 0 to 20 | 1 | Its level at a share of 1. |
+| `ease_s` | 0.01 to 10 s | 0.3 | How long its share takes to come most of the way to what the script last played. |
+| `start` | `{ file, gain, fade_s }` | none | A take played once each time the script's share rises from 0, before the loop: a WAV name, required, its own level (0 to 20, 1) and the seconds at its end over which it crossfades into the loop (0 to 10, 0.2). |
+
+With a `start` the voice comes in at once at the script's share, the loop silent until the crossfade. Played at 0 before the take has ended, the take runs on and fades away over `ease_s` with the voice; played again, it starts from its head. The game's roller's exciter spinning up into its compacting loop is one.
 
 ### `[[drive_voice]]`
 

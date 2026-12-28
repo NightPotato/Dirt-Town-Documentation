@@ -26,6 +26,30 @@ One ground contact, the game's own for a wheel or a track station: it bears on t
 | `rolling_resistance` | 0 to 0.3 | 0.03 | The drag of its rolling, as a share of the weight it carries. |
 | `ride_damping` | 0 to 2 | 0 | How much its bounce is calmed, as a share of critical. |
 | `flat_length` | 0.05 to 3 m | none | The length of ground it stands on, a track station's share of the belt; left out, a tyre's patch is its load over its `tyre_pressure`. |
+| `drum` | `{ berm, beside }` | none | Makes the wheel a roller's rigid steel drum: see below. Both keys may be left out, `drum = {}`. |
+| `tread` | `"smooth"` or `"none"` | by the wheel | What it prints in its lane in place of its own pattern: a plain rolled band, or nothing. Left out, a wheel prints lugs, one under 0.2 m wide knobs, a track's station grousers and a drum a smooth band. |
+
+A `drum` stands on a `strut`, never on a `tyre`, and in no track's path. `berm`, 0 to 1, 0.1, is the share of its pressure under which ground gives way to it: ground that carries that share only settles under the drum and is not pushed aside, 1 being a tyre's and 0 a drum that never pushes ground aside. A narrow drum is one wheel. A wide one is two, side by side on struts of their own so it can lean across the ground, as the game's roller's is: each names the other as its `beside`, and the game then reads them as one drum, presses the ground under their seam once and prints one band across both. The two have the same `on` and `radius`, `at`s that differ along x alone, y and z within 0.001 m, and faces that meet: their `at`s half their two widths apart, within 0.01 m.
+
+```toml
+[[wheel]]
+name = "drum_right"
+on = "drum_frame"
+at = [-0.525, 0.95, 1.5]
+strut = { travel = [0.05, 0.25], freq = 3.0, damping = 0.6 }
+radius = 0.75
+width = 1.05
+mass = 1500
+drum = { berm = 0.1, beside = "drum_left" }
+
+[[wheel]]
+name = "drum_left"
+like = "drum_right"
+at = [0.525, 0.95, 1.5]
+drum = { berm = 0.1, beside = "drum_right" }
+```
+
+A drum's `like` copies `drum` whole, `beside` among it, so the second half states its own. Draw a wide drum's one model part with the rig file's `[[road_wheel]] wheels`, naming both halves' hubs.
 
 A machine has at most 32 wheels, every track's stations among them. Its springs are rated on its standing weight: each wheel carries the share that stands the machine level, the whole mass shared over its grounded wheels, a raised track wheel left out, so that nothing tips it about its centre of mass, as the game's machines' two axle lines are rated, and `machine.rate` adds its point load to it. It is put down with its lowest wheel on the ground at its rest sag.
 
@@ -129,7 +153,7 @@ The rows that drive and brake the `[[wheel]]` and `[[track]]` rows: each joins s
 
 A wheel and a track no row names rolls free. Each row's `name` is a unit's name, unique across every unit row, and each kind has at most 64 rows. Each row takes a `like`, an earlier row of its own kind, as a wheel's does; a gear's own `ratio` or `ratios` drops the other.
 
-`[[motor]]` is the engine's torque on a shaft: its revs are that shaft's spin, read up from the wheels through the ratios, between its engine's `idle_rpm` and `rated_rpm`, and its torque follows its curve at those revs, tapering to nothing at `rated_rpm`, times the throttle, while the engine runs. Its spin inertia reaches the wheels through the ratios, shared evenly over the wheels and tracks it drives, and each of them spins no faster than `rated_rpm` through its own ratios, so one wheel spinning on an open differential stops at the speed both would have at `rated_rpm`. Its `inertia` is 0.6 where left out, the game's pickup's, where a `[[road_drive]]`'s `engine_inertia` is 2. A negative throttle turns it backward at the same torque, so a machine reverses with no reverse gear; a throttle against the shaft's spin is not tapered at `rated_rpm`, so a machine rolling past it can still be driven back. Its engine has no `governor` and no `revs`; the engine's revs, its readout and its sounds follow the first motor's. A motor is a drive, so a seat on `[[wheel]]` rows needs one.
+`[[motor]]` is the engine's torque on a shaft: its revs are that shaft's spin, read up from the wheels through the ratios, between its engine's `idle_rpm` and `rated_rpm`, and its torque follows its curve at those revs, tapering to nothing at `rated_rpm`, times the throttle, while the engine runs. Its spin inertia reaches the wheels through the ratios, shared evenly over the wheels and tracks it drives, and each of them spins no faster than `rated_rpm` through its own ratios, so one wheel spinning on an open differential stops at the speed both would have at `rated_rpm`. Its `inertia` is 0.6 where left out, the game's pickup's, where a `[[road_drive]]`'s `engine_inertia` is 2. A negative throttle turns it backward at the same torque, so a machine reverses with no reverse gear; a throttle against the shaft's spin is not tapered at `rated_rpm`, so a machine rolling past it can still be driven back. Its engine has no `governor`; the engine's revs, its readout and its sounds follow the first motor's, unless the engine states `revs`. With `revs` they follow that signal, for a machine whose engine runs at the revs its driver sets while its pumps turn the wheels, and the motor is what it was: its torque and its `rpm` are read at its own shaft. A motor is a drive, so a seat on `[[wheel]]` rows needs one.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
@@ -186,6 +210,7 @@ Outputs: `gear`, 1 its first ratio, 2 its second, 0 neutral; `ratio`, the one in
 | `on` | 1 to 64 shafts | required | |
 | `torque` | 0 to 1000000 N m | required | On each shaft at an ask of 1. |
 | `ask` | a signal, 0 to 1 | required | How much of it is on. A control it reads works with the engine off, cranking or stalled, so a driver can always brake. The most any brake asks lights the brake lamps, and an empty seat's `unseated` brake does not. |
+| `rise_s` | 0 to 5 s | 0 | The seconds a whole `ask` takes to come on; let go, the brake is off at once, and an empty seat's `unseated` is on at once. |
 | `unseated` | 0 to 1 | 1 | How much is on while nobody sits in the seat, in place of `ask`: 1 a parking brake that holds an empty machine, 0 one that lets it roll. On a machine with no seat the ask alone. |
 
 `[[diff]]`, `[[clutch]]` and `[[brake]]` have no outputs.
@@ -239,11 +264,36 @@ ask = "brake.value"
 unseated = 1
 ```
 
+## Exciters `[[exciter]]`
+
+The eccentric shaft that vibrates a roller's drum. While it runs, its drums pack the ground under them toward the density that ground reaches vibrated, past what their weight alone packs it to, by the time they stand over it, so a slow pass packs more than a fast one; with `level_s` they even the ground across under them too. It draws nothing and makes no sound: give the sound a `[[loop_voice]]`, and shake the drawn frames and drums from the render script with `Body:nudge`, as the `drum_roller` example does.
+
+| Key | Type and range | Default | Meaning |
+|---|---|---|---|
+| `name` | id | required | |
+| `on` | 1 to 8 `[[wheel]]` names | required | The drums it is in, each a wheel with `drum` and in one exciter at most. Name both halves of a wide drum. |
+| `run` | a signal, 0 to 1 | required | Running while it stands at 0.5 or over. |
+| `pack_s` | 0.01 to 10 s | required | How long it takes to close most of the gap to the vibrated density, 63 percent of it: shorter packs faster. |
+| `level_s` | 0.01 to 10 s | none | How long it takes to even most of the ground across under the drum; left out, it evens nothing. |
+
+An exciter puts nothing on the seat card: the control that switches it has its line there by its own `shows` (see "Controls"), as the `drum_roller` example's Vibration has. In the seat of any machine with a drum the card shows GROUND, with nothing to write for it: the material under the drum, how packed it is of the best it reaches under that drum, and whether it is packing, needs vibration, is too wet or is done. A drum in no exciter is never told it needs vibration: the ground is done where its weight alone has packed it as far as it goes.
+
+An item has at most 8 exciters, and an exciter has no outputs. It runs on its signal alone: a seat's control stands at 0 while the engine does not run, so a toggle's exciter stops with the engine, but one on a `[[value]]` or on 1 stops only when its signal does. Every player's game sees whether it runs, whatever its signal is.
+
+```toml
+[[exciter]]
+name = "drum_shaft"
+on = ["drum_right", "drum_left"]
+run = "vibration.value"
+pack_s = 0.1
+level_s = 0.3
+```
+
 A step script reads any output by its name, `machine.signal("front_left.load")` (see "The calls"), and every output is a signal any row's input may name, such as a frame asked by a wheel's `travel`.
 
 ## Running gear recipes
 
-Each is a few rows; `examples/running_gear` has them whole.
+Each is a few rows; `examples/running_gear` has them whole, and `examples/drum_roller` a roller: a drum of two halves, an exciter and a drive its step script meters.
 
 A tyre steered at its kingpin: a frame turning about its upright at the hub, the wheel on it at the same point, so the tyre turns on its own patch.
 
@@ -434,4 +484,4 @@ A parking brake: a `[[brake]]` on every wheel and track with `unseated = 1`, its
 - A free frame turns; a free slide is not in the format.
 - An item with a `[tow_eye]` stands on the older rows: a trailer on `[[wheel]]` rows is refused until it can be rated against the eye.
 - A machine on two wheels, or whose wheels stand on one line across it, cannot stand level on its springs alone: they are rated as if it did, and where its centre of mass stands off that line they carry about half its weight, so it sags.
-- On another player's game the machine's running gear is its owner's, its frames where its owner's stand, and its readbacks are rough: each standing wheel's `load` an even share of the weight, a tyre's `spin` its hub's speed over its radius with no `slip`, a track's its stations' mean, a gear's `gear` and `ratio` 0, its first motor's `rpm` the engine's revs and every motor's `torque` 0.
+- On another player's game the machine's running gear is its owner's, its frames where its owner's stand, and its readbacks are rough: each standing wheel's `load` an even share of the weight, a tyre's `spin` its hub's speed over its radius with no `slip`, a track's its stations' mean, a gear's `gear` and `ratio` 0, its first motor's `rpm` the engine's revs, or 0 where the engine has its own `revs`, and every motor's `torque` 0.

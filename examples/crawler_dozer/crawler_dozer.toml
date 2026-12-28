@@ -283,6 +283,9 @@ kind = "select"
 positions = [0.4, 0.7, 1.0]
 start = 2
 
+# The blade's lift and tilt on the pad are the cells of the game's hold LB layout (data/pad_layouts.toml), its default
+# before 2026-12-24: the default now is the bare stick with LB held for the camera, and an item's own pad text has no
+# Camera stick to hand the stick back.
 [[control]]
 name = "blade_lift"
 label = "Blade lift"

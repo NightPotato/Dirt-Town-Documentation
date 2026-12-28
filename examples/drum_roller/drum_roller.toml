@@ -1,0 +1,481 @@
+# The game's single-drum vibratory roller as a mod item on the running gear's rows: its two frames, articulation, drum,
+# rear tyres, exciter, engine, hydrostatic drive, brakes, steer, seat, controls, pin hitch, recovery points, model, lamps,
+# exhaust, driver and voices, its figures the game's own roller's (data/machines/compactor.toml in the game's source)
+# where a row has them. It stands on a drum of two halves side by side and two tyres, all four turning on one shaft, and
+# steers by its articulation, which rolls free to its stop so the drum follows the ground. While its exciter runs the drum
+# packs the ground under it past what its weight alone does and evens it across. Its step script, drum_roller.luau, keeps
+# the vibration's switch and meters the hydrostatic drive; its render script, drum_roller_render.luau, plays the
+# vibration's loops, shakes the drawn frames and drum with it and presses the driver's thumb; its cab script, drum_roller_cab.luau, turns the wheel, the drive lever and the vibration's rocker
+# and lights the screen's vibration symbol.
+#
+# One frame for every position: the item's, +x the machine's left, +y up, +z forward, its origin on the ground under the
+# steering pin, which is the model's own. The game's file writes each half in its body's frame, the chassis box's centre
+# at the pin's height: [0, 0.8325, 1.58] here for the drum frame's and [0, 0.8325, -1.66] for the rear frame's, added to
+# each figure below.
+
+name = "Drum roller"
+
+[scripts]
+step = "drum_roller.luau"                    # step(dt), on the game that simulates the roller: the vibration's switch and the drive's law
+render = "drum_roller_render.luau"           # render(dt), on every game that has it: the vibration heard and seen, the driver's thumb and the engine's heard load
+cab = "drum_roller_cab.luau"                 # cab(dt, fresh), on the game whose eye is in the cab: the wheel, the drive lever, the rocker and the screen's symbol
+
+# The figures the scripts read as tune.<name>, each with the span a tuning shelf would slide it over.
+[tune]
+rimpull = { value = 80000.0, min = 10000.0, max = 200000.0 }  # [drive] rimpull: N at stall, what the hydrostat's torque below comes to at the ground
+power = { value = 70000.0, min = 10000.0, max = 200000.0 }    # [drive] power: W at the wheels, past which the push falls as the speed rises
+top_speed = { value = 3.33, min = 0.5, max = 6.0 }            # [drive] top_speed: m/s the last range is governed at, each lower one its share of it
+rise_s = { value = 0.5, min = 0.01, max = 3.0 }               # [drive] rise_s: s the drive takes to follow the lever from rest to full
+idle_share = { value = 0.5, min = 0.0, max = 1.0 }            # [drive] engine_min_rpm over stall_rpm: the push starts at this squared of the lever's and swells to it over the rise
+drag = { value = 40000.0, min = 0.0, max = 200000.0 }         # [drive] engine_drag: N at the wheels the engine holds back with in the last range, a lower one by one over its share more
+drag_speed = { value = 1.0, min = 0.05, max = 5.0 }           # [drive] engine_drag_speed: m/s over the speed the lever governs at which it holds back whole
+hold = { value = 0.3, min = 0.0, max = 1.0 }                  # the game's kHoldShare: the share of the brake that keeps the roller standing with the lever centred
+brake_force = { value = 151900.0, min = 10000.0, max = 400000.0 }  # N at the ground the brakes below hold with whole, their 30000 N m on each of four wheels over 0.79 m
+tyre_radius = { value = 0.79, min = 0.1, max = 3.0 }          # the rear tyres' [[wheel]] radius below, m
+drum_side = { value = 0.5325, min = 0.0, max = 3.0 }          # the drum halves' [[wheel]] at below: m each one's middle stands to its side of the drum frame's
+drum_ahead = { value = -0.07, min = -3.0, max = 3.0 }         # the same rows' z less the drum frame's origin's: m the drum's axle stands ahead of it
+wheel_ratio = { value = 15.0, min = 0.0, max = 30.0 }         # [cab] wheel_ratio: radians the steering wheel turns a radian of articulation
+lever_deg = { value = 20.0, min = 0.0, max = 45.0 }           # [cab] lever_deg: degrees the drive lever tips at full drive, forward ahead and back in reverse
+lever_s = { value = 0.12, min = 0.01, max = 0.5 }             # [cab] lever_s: s it follows the hand over
+key_deg = { value = 8.0, min = 0.0, max = 30.0 }              # [vibration] key_deg: degrees the vibration's rocker tips while it runs
+shake_rise_s = { value = 1.5, min = 0.01, max = 5.0 }         # [vibration] rise_s: s the drawn shake takes to come up with the exciter
+shake_fall_s = { value = 0.5, min = 0.01, max = 5.0 }         # [vibration] fall_s: s it takes to die away after it
+drum_mm = { value = 12.0, min = 0.0, max = 40.0 }             # [vibration] drum_mm: mm the drum is drawn shaking at full
+frame_mm = { value = 5.0, min = 0.0, max = 40.0 }             # [vibration] frame_mm: mm the drum frame does
+rear_mm = { value = 1.5, min = 0.0, max = 40.0 }              # [vibration] rear_mm: mm the rear frame, its cab and the driver do
+press_reach_s = { value = 0.12, min = 0.01, max = 1.0 }       # [vibration] press_reach_s: s the driver's thumb takes onto the lever's button and back
+press_hold_s = { value = 0.1, min = 0.0, max = 1.0 }          # [vibration] press_hold_s: s it stays down on it
+
+# The rear frame, the root, so the parts of the cab, which hang from no part of the model, ride it, and the machine's
+# speed and place are its as the game's roller's are: the chassis box and the box of the hood and the operator's station,
+# its centre of mass at its struts' tops, low.
+[[body]]
+name = "rear"
+part = "rear"
+mass = 5175                                  # [body] mass_rear
+center_of_mass = [0.0, 0.8702, -1.66]        # [wheels] axle_y
+inertia = "shapes"                           # its boxes' scaled to its mass, as Compactor::init's
+friction = 0.6
+damping = { linear = 0.0, angular = 0.2 }    # Compactor::init's
+hull = true
+grains = true                                # every part of it (Compactor::grainParts)
+shape = [
+  { box = [0.75, 0.40, 1.48], at = [0.0, 0.8325, -1.66] },   # [body] rear_half
+  { box = [0.95, 0.47, 1.73], at = [0.0, 1.53, -1.21] },     # [body] cab_half at cab_offset
+]
+
+# The drum frame with the drum's weight in it, its origin its box's centre, 7 cm ahead of the drum's axle, which the points
+# the render script reads the ground at are off.
+[[body]]
+name = "front"
+part = "front"
+origin = [0.0, 0.8325, 1.58]
+mass = 6450                                  # [body] mass_front
+center_of_mass = [0.0, 0.8302, 1.58]         # [drum] axle_y
+inertia = "shapes"
+friction = 0.6
+damping = { linear = 0.0, angular = 0.2 }
+hull = true
+grains = true
+shape = [{ box = [1.13, 0.40, 1.18], at = [0.0, 0.8325, 1.58] }]   # [body] front_half
+
+# The articulation: free in roll to its stop, as a roller's pendulum joint lets the drum follow the ground, and steered
+# about the upright on its motor. The steer turns about -y as mods/wheel_loader's, the rear half being the parent, so the
+# joint reads positive turned to the right.
+[[joint]]
+name = "hitch"
+kind = "articulation"
+parent = "rear"
+child = "front"
+at = [0.0, 0.8325, 0.0]                      # [body] hinge_rear_z, hinge_front_z
+axes = [
+  { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -10, max_deg = 10 },                             # [drive] roll_max_deg
+  { name = "steer", axis = [0.0, -1.0, 0.0], min_deg = -36, max_deg = 36, hz = 4.0, damping = 1.0 },  # [drive] steer_max_deg, Compactor::init's motor
+]
+
+# The steer, off the engine: its target slews toward the stick's share of the stop while the engine runs and holds where
+# it stands otherwise, the Steer control's plus turning it left. Held, as the game's roller's is: the seat keeps the angle
+# where the keys, the pad and the sticks let it go, returning by the player's Steering return.
+[[steer]]
+name = "steering"
+joint = "hitch.steer"
+engine = "engine"
+ask = "steer.value"
+held = true
+torque = 150000                              # [drive] steer_torque
+rate_deg = 28.6478898                        # [drive] steer_rate, 0.5 rad/s
+
+# The drum, 2.13 m wide, as two halves side by side, each on a strut of its own so the drum can lean across the ground;
+# each names the other as its `beside`, so the ground under their seam is pressed once and one smooth band is laid across
+# both. Then the two tyres. The right one of each pair comes first, so the hubs number as the game's roller's wheels.
+# Every strut is short, standing for a rigid axle, and stands its hub its own radius over the ground: 0.12 m less the
+# 0.0398 m it sags at 2.5 Hz is 0.0802 m under `at`, so 0.8302 is the drum's 0.75 m and 0.8702 the tyres' 0.79 m.
+[[wheel]]
+name = "drum_right"
+on = "front"
+at = [-0.5325, 0.8302, 1.51]                 # [drum] width / 4, axle_y, axle_z
+strut = { travel = [0.0, 0.12], freq = 2.5, damping = 0.6 }   # [wheels] suspension_min, suspension_max, suspension_freq, suspension_damping
+radius = 0.75                                # [drum] radius
+width = 1.065                                # [drum] width / 2
+mass = 300                                   # [wheels] mass
+friction = 1.0                               # [wheels] friction
+wear = 4                                     # [wheels] wear
+tyre_pressure = 250                          # [wheels] tyre_pressure, which sets the drum's flat
+shear_gain = 1                               # [wheels] shear_gain
+compact_depth = 0.6                          # [soil] compact_depth
+rolling_resistance = 0.03                    # [soil] rolling_resistance
+drum = { berm = 0.1, beside = "drum_left" }  # [drum] berm
+
+[[wheel]]
+name = "drum_left"
+like = "drum_right"
+at = [0.5325, 0.8302, 1.51]
+drum = { berm = 0.1, beside = "drum_right" }
+
+# The tyres print no tread: they follow in the drum's lane, and a cell of the ground draws one band, so a tyre's laid
+# partly over the drum's would show as steps and slivers.
+[[wheel]]
+name = "rear_right"
+on = "rear"
+at = [-0.835, 0.8702, -1.48]                 # [wheels] track / 2, axle_y, rear_axle_z
+strut = { travel = [0.0, 0.12], freq = 2.5, damping = 0.6 }
+radius = 0.79                                # [wheels] radius
+width = 0.616                                # [wheels] width
+mass = 300
+friction = 1.0
+wear = 4
+tyre_pressure = 250
+shear_gain = 1
+compact_depth = 0.6
+rolling_resistance = 0.03
+tread = "none"
+
+[[wheel]]
+name = "rear_left"
+like = "rear_right"
+at = [0.835, 0.8702, -1.48]
+
+# The vibration: an eccentric shaft through both halves of the drum, run by the switch the step script keeps.
+[[exciter]]
+name = "exciter"
+on = ["drum_right", "drum_left"]
+run = "vibrating.value"
+pack_s = 0.1                                 # [vibration] pack_s
+level_s = 0.3                                # [vibration] level_s
+
+# What the step script keeps and the rows, the other scripts and other players' games read.
+[[value]]
+name = "vibrating"                           # the vibration's switch, 1 on
+
+[[value]]
+name = "drive"                               # the hydrostat's throttle, -1 to 1
+
+[[value]]
+name = "hold"                                # how much brake the drive holds the roller back with past the pedal's own, 0 to 1
+
+[[value]]
+name = "slowing"                             # the pedal's brake or the drive's hold, the larger, which a trailer on the pin is braked with
+
+[[value]]
+name = "revs"                                # the engine's revs, a share of the way from idle to rated
+
+# The engine turns at the revs the step script asks, idle standing and rated at work, whatever the wheels do: a
+# hydrostatic machine's engine is not geared to them.
+[[engine]]
+name = "engine"
+seat = "cab"
+start_s = 0.55                               # [drive] start_s
+idle_rpm = 800                               # [drive] engine_min_rpm
+rated_rpm = 2200                             # [drive] engine_max_rpm
+revs = "revs.value"
+revs_s = 0.25                                # the game's roller's readout closes four times the gap a second (kReadoutFollow)
+flood = { at = [0.0, 1.5775, -2.3075], half = [0.4, 0.325, 0.6285] }   # [drive] flood_center, flood_half
+
+# The hydrostatic drive, a motor of one flat torque whose throttle the step script meters by the lever, the engine's power
+# and the range, on a shaft all four wheels turn with. Two locked differentials on one shaft are a rigid tee, which gives
+# the drum and the tyres half the torque each, so the drum's halves and the tyres roll as one.
+# 2200 rpm is 230.4 rad/s, which through 51.89 on the drum's 0.75 m and through 54.66 on the tyres' 0.79 m is the same
+# 3.33 m/s, [drive] top_speed. 1156 N m in two is 578 N m, so the push is 578 x 51.89 / 0.75 + 578 x 54.66 / 0.79 =
+# 80 kN, [drive] rimpull.
+[[motor]]
+name = "hydrostat"
+engine = "engine"
+out = "prop"
+throttle = "drive.value"
+torque = 1156
+torque_curve = [1.0, 1.0, 1.0]
+inertia = 0.1
+
+[[diff]]
+name = "drum_axle"
+in = "prop"
+out = ["drum_right", "drum_left"]
+ratio = 51.89
+lock = 1
+
+[[diff]]
+name = "rear_axle"
+in = "prop"
+out = ["rear_right", "rear_left"]
+ratio = 54.66
+lock = 1
+
+# The brake on all four wheels, and whole with nobody in the seat: the game's roller has no parking brake to set. Its
+# torque is the game's own for every wheel whose file states none.
+[[brake]]
+name = "service"
+on = ["drum_right", "drum_left", "rear_right", "rear_left"]
+torque = 30000
+ask = "brake.value"
+rise_s = 0.1                                 # [drive] brake_rise_s
+unseated = 1
+
+# The drive holding back a roller that rolls faster than the lever governs, and keeping it standing. The most the script
+# asks is 40 kN over the first range's 0.21, 190 kN at the ground or 37600 N m a wheel, which the game's roller holds with
+# its brakes and so at most at their 30000: the same torque here, of which the script asks only what the pedal's own brake
+# leaves, so the two are together never more than one whole.
+[[brake]]
+name = "hold_back"
+on = ["drum_right", "drum_left", "rear_right", "rear_left"]
+torque = 30000
+ask = "hold.value"
+unseated = 0
+
+# The seat on the rear frame, which stands still: a spring of no travel, so the driver has a seat's part to sit on. The
+# chase camera looks half a metre over the steering pin, as Compactor::focus.
+[[seat]]
+name = "cab"
+body = "rear"
+eye = [0.0, 2.6125, -0.44]                   # [body] cab_seat
+spring = { hz = 1.6, damping = 0.35, travel = 0.0 }
+part = "cab_seat"
+fov_deg = 80                                 # [cab] fov_deg
+chase_focus = { body = "rear", at = [0.0, 1.3325, 0.0] }
+pedals = { throttle = "throttle", brake = "brake", shuttle_brake = 0.7 }  # the lever against the roll brakes, and the player's Direction selector; [drive] shuttle_brake
+
+# The seat's controls, each binding and label the game's row's for the same lever: Drive, Steer and the brake the wheeled
+# seats', the speed range the sheet's four working speeds and travel, the vibration following the player's own binding of
+# the game roller's Vibration, and the pin hitch's two.
+[[control]]
+name = "throttle"
+label = "Drive"
+kind = "axis"
+ends = ["reverse", "forward"]
+key = "W / S"
+pad = "RT / LT"
+stick = ["-left y", "pedals x / pedals y"]
+
+[[control]]
+name = "steer"
+label = "Steer"
+kind = "axis"
+ends = ["right", "left"]
+key = "A / D"
+pad = "-LS x"
+stick = ["-left x", "-wheel x"]
+
+[[control]]
+name = "brake"
+label = "Brake / handbrake"
+kind = "hold"
+key = "Space"
+pad = "d-pad left"
+stick = "left button 2"
+
+[[control]]
+name = "range"
+kind = "select"
+positions = [0.21, 0.31, 0.42, 0.63, 1.0]    # [drive] ranges
+start = 4                                    # [drive] range_start
+
+[[control]]
+name = "vibration"
+label = "Vibration"
+kind = "press"
+like = "machines.float"
+shows = "vibrating.value"                    # the seat card's VIBRATION line, lit while the script's switch is on; a click presses this control
+
+[[control]]
+name = "outlet"
+label = "Rear hydraulics"
+kind = "axis"
+ends = ["lower", "raise"]
+key = "O / I"
+
+[[control]]
+name = "attach"
+label = "Hitch"
+kind = "press"
+key = "T"
+pad = "B"
+
+# The pin hitch on the rear bumper: a trailer's eye couples to it on the Hitch press, is worked off the Rear hydraulics
+# and braked with the roller, whole with nobody in the seat as the roller is.
+[[hitch]]
+name = "pin"
+body = "rear"
+at = [0.0, 0.85, -3.253]                     # [tow] hitch
+ask_reach = 4.0                              # [tow] ask_reach
+keep_reach = 8.0                             # [tow] keep_reach
+couple = "attach.value"
+brake = "slowing.value"
+unseated = "whole"
+outlet = "outlet.value"
+takes = ["trailer", "bale_trailer", "forward_station", "wheeled_crusher", "screener"]
+
+# The game's five [[recovery]] points: an eye cut in each side plate at the drum frame's front top and in each bumper side
+# plate, and the pin hitch's jaw, a hook passing through each across the machine.
+[[recovery]]
+body = "front"
+side = "front"
+at = [1.1025, 1.0456, 2.5564]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "front"
+side = "front"
+at = [-1.1025, 1.0456, 2.5564]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "rear"
+side = "rear"
+at = [1.1175, 1.1146, -2.5906]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "rear"
+side = "rear"
+at = [-1.1175, 1.1146, -2.5906]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "rear"
+side = "rear"
+at = [0.0, 0.85, -3.253]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+# The game's roller's model and far copy, copies of data/machines' files, its frame the item's. The rig poses the drum,
+# the tyres and the steering cylinders (drum_roller_rig.toml). The colours are the game's [body] and [paint].
+[model]
+file = "compactor.mesh"
+rig = "drum_roller_rig.toml"
+coarse = "compactor.coarse"
+frames = [
+  { body = "rear" },
+  { body = "front" },
+]
+inside = ["cab_"]                            # [mesh] inside
+lit = ["cab_display"]                        # [mesh] lit
+see = true                                   # a cab with an inside, its glass seen through
+color = [0.90, 0.42, 0.08]                   # [body] color
+trim = [0.40, 0.41, 0.43]                    # [body] trim
+
+[model.paint]
+body = [0.90, 0.42, 0.08]
+roof = [0.40, 0.41, 0.43]
+frame = [0.40, 0.41, 0.43]
+bumper = [0.40, 0.41, 0.43]
+drum = [0.40, 0.41, 0.43]
+rims = [0.40, 0.41, 0.43]
+ladder = [0.4845, 0.4901, 0.4956]
+
+# The game's [[lamp]] rows and [exhaust], in the rear part's frame: the front visor's two work lights, the rear visor's
+# two, and the straight stack in the middle of the rear hood.
+[[lamp]]
+part = "rear"
+at = [0.575, 2.775, 0.584]
+aim = [0.0, -0.30, 1.0]
+
+[[lamp]]
+part = "rear"
+at = [-0.575, 2.775, 0.584]
+aim = [0.0, -0.30, 1.0]
+
+[[lamp]]
+kind = "backup"
+part = "rear"
+at = [0.42, 2.7067, -1.1615]
+aim = [0.0, -0.292, -0.956]
+
+[[lamp]]
+kind = "backup"
+part = "rear"
+at = [-0.42, 2.7067, -1.1615]
+aim = [0.0, -0.292, -0.956]
+
+[exhaust]
+part = "rear"
+at = [0.0, 2.16, -1.53]
+aim = [0.0, 0.9, -0.4]
+
+# The driver as Compactor::cabRig sits them: the left hand riding the wheel's spinner knob round, the right closed round
+# the drive lever and tipping with it, both feet flat on the deck, a roller having no pedals; [cab] driver_clip and
+# [cab.driver_turns].
+[[driver]]
+seat = "cab"
+clip = "Drive_Compactor"
+on = "cab_seat"
+hands = [{ part = "cab_wheel", mark = "knob", spinner = true, ball = true }, { part = "cab_drive_lever", mark = "grip", press = { reach_deg = 60, bend_deg = 70 } }]  # [vibration] thumb_reach_deg, thumb_bend_deg
+feet = [{}, {}]
+
+[driver.turns]
+LeftArm = [-12.10, -9.36, -2.35]
+LeftForeArm = [23.10, 32.49, 3.04]
+LeftHand = [-51.03, -43.56, 16.11]
+LeftHandIndex1 = [-9.73, -6.56, -14.74]
+LeftHandThumb1 = [5.06, 3.49, 6.37]
+LeftHandThumb2 = [-46.35, -11.06, -25.37]
+LeftHandThumb3 = [-9.09, 8.83, -32.75]
+RightHandThumb1 = [12.96, -8.57, 10.21]
+RightHandThumb2 = [-28.63, 10.29, 13.04]
+
+# Heard: the mixer's own voices, data/audio.toml's figures for the roller, [compactor] and [tools.compactor], its WAVs
+# copies of the game's own beside this file. The idle loop plays at idle and the high revs' at rated, which the step
+# script holds the engine at while the roller drives or vibrates.
+[[engine_voice]]
+name = "engine_voice"
+engine = "engine"
+gain = 0.25
+load_lift = 0.45
+samples = [{ file = "roller_idle.wav", rpm = 791 }, { file = "roller_high_rev.wav", rpm = 1934 }]
+sample_gain = 0.79
+sample_db = [-2.0, 3.0]
+sample_load_db = 3.0
+start = { file = "roller_start.wav", gain = 1.0, fade_s = 0.3 }   # [tools.compactor] start, start_gain, start_fade_s
+
+# The vibration, and the drum on paving over it, played by the render script: the exciter's take as the switch goes on,
+# into the compacting loop over the take's last `fade_s`, and the asphalt's loop over that one. The gains are the game's
+# vibration_start_gain, vibration_gain and vibration_asphalt_gain as they stand, the mixer playing a [[loop_voice]] in
+# the machine's own voice as it plays those, and each `ease_s` the time the game's own come and go over.
+[[loop_voice]]
+name = "compacting"
+file = "roller_compacting.wav"
+gain = 0.435
+ease_s = 0.1
+start = { file = "start_compacting.wav", gain = 0.435, fade_s = 0.2 }   # [tools.compactor] vibration_start, vibration_start_gain, vibration_fade_s
+
+[[loop_voice]]
+name = "asphalt"
+file = "roller_asphalt.wav"
+gain = 0.435
+ease_s = 0.15
+
+# The tyres and the drum rolling on gravel, louder with the speed: [tools.compactor] ground_gravel, ground_gravel_gain
+# and ground_speed.
+[[drive_voice]]
+ground_gravel = "tyres_gravel.wav"
+ground_gravel_gain = 0.6
+ground_speed = 3.0
+
+# The horn on the game's Horn row from the seat, a press of it at least [horn] tap_s: [horn] take 2 and its release_s,
+# [horn.compactor] pitch.
+[[horn]]
+file = "horn_2.wav"
+release_s = 3.71
+pitch = 1.065

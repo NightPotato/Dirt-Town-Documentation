@@ -1,0 +1,31 @@
+# The drum roller's rig: what of compactor.mesh the draw poses off the machine rather than at its bind, as the game's
+# `Compactor::draws` poses it. The item hands it the frames 0 the rear frame's body and 1 the drum frame's, and the hubs 0
+# to 3 in its [[wheel]] rows' order: the drum's right half, its left half, the right rear tyre and the left. The two
+# frames are drawn by their bodies' parts, and what is seen from the seat is the cab script's.
+
+# The drum in the middle of its two halves' hubs, turning as the right one does: the two are one shaft.
+[[road_wheel]]
+part = "drum"
+wheels = [0, 1]
+
+[[road_wheel]]
+part = "wheel_rr"
+wheel = 2
+
+[[road_wheel]]
+part = "wheel_rl"
+wheel = 3
+
+# The steering cylinders, each barrel at its pin on the rear frame and each rod at its pin on the drum frame, looking at
+# each other. The model hangs the rods from no part, so `rod_on` carries their pins with the drum frame's.
+[[pinned_ram]]
+barrel = "steer_barrel_l"
+rod = "steer_rod_l"
+rod_on = "front"
+frame = 0
+
+[[pinned_ram]]
+barrel = "steer_barrel_r"
+rod = "steer_rod_r"
+rod_on = "front"
+frame = 0

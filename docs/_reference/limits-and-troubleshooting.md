@@ -33,12 +33,17 @@ A refused mod's line is on the Mods page and in the log. It names the file and t
 | `[[control]] 'lift' is on no [[panel]] of a machine with no [[seat]], [hooks], [s_pins] or [tow_eye]: nothing could work it, ...` | On a machine without a seat, put the control on a `[[panel]]`. |
 | `[[panel]] 'box' controls names 'lift', which [[panel]] 'rear' works: ...` | A control is worked from one panel. |
 | `[[panel]] 'box' controls names more than one axis or hold: ...` | The Trailer jack keys work one held control at a panel; put another on a panel of its own. |
+| `[[control]] 'drive' shows on an axis: ...` | Only a press or a toggle has a line on the seat card. |
 | `[[control]] 'legs' has needs and no [[panel]] works it: ...` | `needs` and `prompts` are a panel control's. |
 | `[[control]] 'legs' needs = 'engine.runing' names no output of [[engine]] 'engine': its outputs are ...` | A condition names a signal, with or without `not ` before it. |
 | `[[control]] 'jack' prompts[0] text must be an array of two lines, an axis's in its ends' order, ...` | An axis's prompt says each end; any other control's says one line. |
 | `[[seat]] 'cab' on a machine with no [[track_pair]], [[wheel_drive]], [[road_drive]] or [[motor]]: ...` | A seat drives its tracks or its wheels: on `[[wheel]]` rows, through a `[[motor]]`. |
+| `[[seat]] 'cab' pedals on a machine whose drive is not its [[motor]] rows alone: ...` | A wheel or road drive's `throttle` and `brake` are its pedals; drop the key. |
+| `[[seat]] 'cab' pedals throttle = 'drive' names no [[control]]: ...` | Name the axis control the driver pushes, not the value a script makes of it. |
 | `[[wheel]] beside [[axle]]: an item stands on [[wheel]] rows or on the older rows, [wheels], [[axle]], [[bogie]], [[track_pair]], their drives and [tow_eye], not both` | See "Two kinds of running gear". |
 | `[[track]] 'left_track' path names 'left_road_a', on a tyre mount: a track's station is a strut` | A track's wheels are on struts. |
+| `[[wheel]] 'drum_left' drum beside = 'drum_right', whose own beside is left out: a drum's two halves name each other` | Give each half the other's name; one copied by `like` states its own `drum`. |
+| `[[exciter]] 'drum_shaft' on names 'rear_left', a [[wheel]] with no drum: an exciter's wheel has a drum` | Give the wheel a `drum`, or leave it out. |
 | `[[diff]] 'rear' in = 'front_left', a [[wheel]]: a wheel is a leaf, which turns nothing` | A wheel or a track is where a shaft ends: give the row a shaft of its own as its `in`. |
 | `[[gear]] 'box' out = 'prop' turns nothing: a shaft ends in a [[wheel]] or a [[track]], or is the in of a row` | A shaft goes on down to a wheel or a track. |
 | `[[brake]] 'service' on = 'left_road_a', a wheel in [[track]] 'left_track''s path: it turns with its track, which is the shaft` | Name the track, not its wheel. |

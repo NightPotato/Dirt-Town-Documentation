@@ -35,6 +35,7 @@ The file's top level holds one plain key, `name`, text of 1 to 64 bytes, require
 | `[[frame]]` | one state slot a moving frame, of the 32 `[[joint]]` counts; only with `[[wheel]]` | "Frames" |
 | `[[track]]` | 16, only with `[[wheel]]` | "Tracks `[[track]]`" |
 | `[[motor]]`, `[[gear]]`, `[[diff]]`, `[[clutch]]`, `[[brake]]` | 64 each, only with `[[wheel]]` | "The drivetrain" |
+| `[[exciter]]` | 8, only with `[[wheel]]` | "Exciters `[[exciter]]`" |
 | `[[grade_hold]]` | 1 | "The grade hold" |
 | `[[hitch]]` | 1 | "The hitch" |
 | `[tow_eye]` | one table, on the root; never beside `[[seat]]` or `[[track_pair]]` | "The tow eye" |

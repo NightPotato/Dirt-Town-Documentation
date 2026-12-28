@@ -1,0 +1,12 @@
+# The game's single-drum vibratory roller as a mod: one item, its file drum_roller.toml, the game's own model, far copy
+# and recordings beside it, its own rig, and its three scripts.
+
+format = 2
+id = "drum_roller"
+name = "Drum roller"
+author = "Dirt Town"
+version = 1
+
+[[item]]
+id = "drum_roller"
+file = "drum_roller.toml"
